@@ -1,0 +1,1816 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="日語90天" />
+  <title>日語 90 天日常與旅遊實戰計畫（每日 60 分鐘・iPad 跟讀優化版）</title>
+  <style>
+    /* ==================== 1. 日系極簡設計系統與安全區域 ==================== */
+    :root {
+      --bg: #FBF9F5;
+      --surface: #FFFFFF;
+      --surface-2: #F3EFE8;
+      --border: #E2DBD0;
+      --text: #23272E;
+      --text-muted: #5F6672;
+      --indigo: #26466D;
+      --indigo-soft: #EBF0F7;
+      --vermilion: #C74C3C;
+      --vermilion-soft: #FCECE9;
+      --matcha: #4E7A5B;
+      --matcha-soft: #EAF2ED;
+      --gold: #B07D19;
+      --gold-soft: #FBF4E4;
+      --shadow: 0 2px 10px rgba(35, 39, 46, 0.06);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang TC", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans TC", sans-serif;
+      --font-jp: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Noto Sans JP", "PingFang TC", sans-serif;
+    }
+
+    html.dark {
+      --bg: #12151B;
+      --surface: #1B2029;
+      --surface-2: #242B37;
+      --border: #313A4A;
+      --text: #F1F5F9;
+      --text-muted: #9BA6B6;
+      --indigo: #6C98CC;
+      --indigo-soft: #1F2E44;
+      --vermilion: #E56F5F;
+      --vermilion-soft: #38221F;
+      --matcha: #6BA87D;
+      --matcha-soft: #1E3024;
+      --gold: #E0B24C;
+      --gold-soft: #352B17;
+      --shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background 0.2s, color 0.2s;
+    }
+    .font-jp { font-family: var(--font-jp); }
+    button, input, textarea, select { font-family: inherit; color: inherit; }
+    button { cursor: pointer; border: none; background: none; }
+    .hidden { display: none !important; }
+    .min-touch { min-height: 44px; min-width: 44px; }
+
+    /* Safe Area 內距適配 iPad / iPhone 瀏海與底條 */
+    .safe-top { padding-top: env(safe-area-inset-top); }
+    .safe-bottom { padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
+    .safe-x { padding-left: max(14px, env(safe-area-inset-left)); padding-right: max(14px, env(safe-area-inset-right)); }
+
+    /* ==================== 2. 頂部主控列與可收合操作條 ==================== */
+    .header-wrap {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 6px rgba(0,0,0,0.03);
+    }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      min-height: 56px; padding-top: 6px; padding-bottom: 6px;
+      max-width: 1200px; margin: 0 auto;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
+    .topbar-title {
+      font-size: 15px; font-weight: 700; color: var(--indigo);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .topbar-sub { font-size: 11px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .topbar-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
+    .ctrl-btn {
+      min-height: 44px; min-width: 44px; padding: 0 12px;
+      border-radius: 11px; border: 1px solid var(--border); background: var(--surface-2);
+      font-size: 12px; font-weight: 600;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      transition: all 0.15s;
+    }
+    .ctrl-btn:hover { border-color: var(--indigo); color: var(--indigo); }
+    .ctrl-btn.active, .ctrl-btn.primary { background: var(--indigo); color: #fff; border-color: var(--indigo); }
+    .ctrl-btn.accent { background: var(--vermilion); color: #fff; border-color: var(--vermilion); }
+    .ctrl-btn.matcha { background: var(--matcha); color: #fff; border-color: var(--matcha); }
+    .ctrl-btn.compact { min-height: 36px; min-width: 36px; padding: 0 10px; font-size: 12px; border-radius: 9px; }
+
+    /* 第二列：計時器＋語速/停頓＋主動回憶遮罩（可收合） */
+    .subbar-wrap {
+      background: var(--surface-2);
+      border-top: 1px solid var(--border);
+    }
+    .subbar {
+      max-width: 1200px; margin: 0 auto;
+      padding-top: 8px; padding-bottom: 8px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 12px;
+    }
+    .pill-group {
+      display: inline-flex; align-items: center; gap: 3px;
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 3px; border-radius: 10px;
+    }
+    .pill-btn {
+      min-height: 36px; padding: 0 10px; border-radius: 7px;
+      font-size: 12px; font-weight: 600; color: var(--text-muted);
+      transition: all 0.15s;
+    }
+    .pill-btn.active { background: var(--indigo); color: #fff; }
+    .timer-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--indigo); color: #fff;
+      padding: 4px 10px; border-radius: 10px; min-height: 44px;
+    }
+    .timer-time { font-variant-numeric: tabular-nums; font-size: 16px; font-weight: 700; min-width: 48px; text-align: center; }
+    .t-mini {
+      min-height: 34px; min-width: 32px; padding: 0 7px; border-radius: 7px;
+      background: rgba(255,255,255,0.18); color: #fff; font-size: 11px; font-weight: 700;
+    }
+    .t-mini.play { background: var(--vermilion); }
+
+    .mask-checks { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .mask-checks label {
+      display: inline-flex; align-items: center; gap: 4px;
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 0 10px; min-height: 38px; border-radius: 9px;
+      font-size: 12px; font-weight: 600; cursor: pointer; user-select: none;
+    }
+    .mask-checks input { accent-color: var(--indigo); width: 15px; height: 15px; }
+
+    /* ==================== 3. 主版面與 90 天側邊抽屜 ==================== */
+    .app-shell { display: flex; max-width: 1200px; margin: 0 auto; min-height: calc(100vh - 120px); }
+    .main-area { flex: 1; min-width: 0; padding-top: 16px; }
+
+    .sidebar-backdrop {
+      position: fixed; inset: 0; z-index: 50;
+      background: rgba(0, 0, 0, 0.4); backdrop-filter: blur(2px);
+    }
+    .sidebar {
+      position: fixed; top: 0; left: 0; bottom: 0; z-index: 55;
+      width: min(320px, 88vw); background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex; flex-direction: column;
+      transform: translateX(-105%); transition: transform 0.22s ease;
+      padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom);
+    }
+    .sidebar.open { transform: translateX(0); }
+    .sidebar-head {
+      padding: 12px 14px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .sidebar-months { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 8px 12px; border-bottom: 1px solid var(--border); }
+    .sidebar-list { flex: 1; overflow-y: auto; padding: 8px 12px; display: flex; flex-direction: column; gap: 6px; }
+    .day-nav-item {
+      width: 100%; min-height: 48px; padding: 8px 10px;
+      border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      text-align: left; font-size: 13px;
+    }
+    .day-nav-item.active { background: var(--indigo-soft); border-color: var(--indigo); font-weight: 700; }
+    .day-nav-item.done { border-color: var(--matcha); }
+    .nav-dots { display: flex; gap: 3px; flex-shrink: 0; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--border); }
+    .dot.ok { background: var(--matcha); }
+
+    /* ==================== 4. 卡片、語音狀態列與跟讀倒數 ==================== */
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 16px;
+      box-shadow: var(--shadow); margin-bottom: 14px;
+    }
+    .card-title { font-size: 15px; font-weight: 700; color: var(--indigo); margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 99px;
+      background: var(--indigo-soft); color: var(--indigo);
+    }
+    .badge.matcha { background: var(--matcha-soft); color: var(--matcha); }
+    .badge.gold { background: var(--gold-soft); color: var(--gold); }
+    .badge.vermilion { background: var(--vermilion-soft); color: var(--vermilion); }
+
+    .voice-bar {
+      background: var(--indigo-soft); border: 1px solid var(--border);
+      border-radius: 12px; padding: 8px 12px; margin-bottom: 14px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 12px;
+    }
+    .voice-select {
+      min-height: 38px; padding: 0 8px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--surface);
+      font-size: 12px; max-width: 210px;
+    }
+
+    /* 跟讀停頓倒數提示條 */
+    .shadow-bar {
+      background: var(--vermilion-soft); border: 1.5px solid var(--vermilion);
+      border-radius: 12px; padding: 10px 14px; margin-bottom: 12px;
+    }
+    .shadow-bar-top { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; color: var(--vermilion); margin-bottom: 6px; }
+    .progress-track { height: 8px; background: var(--surface); border-radius: 99px; overflow: hidden; border: 1px solid var(--border); }
+    .progress-fill { height: 100%; background: var(--vermilion); border-radius: 99px; transition: width 0.08s linear; }
+    .progress-fill.matcha { background: var(--matcha); transition: width 0.3s ease; }
+
+    /* 五大分頁切換列 */
+    .module-tabs {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px;
+      background: var(--surface-2); padding: 6px; border-radius: 14px;
+      border: 1px solid var(--border); margin-top: 12px;
+    }
+    .mod-tab {
+      min-height: 52px; border-radius: 10px; font-size: 12px; font-weight: 700;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+      color: var(--text-muted); transition: all 0.15s;
+    }
+    .mod-tab small { font-size: 10px; font-weight: 500; opacity: 0.85; }
+    .mod-tab.active { background: var(--surface); color: var(--indigo); box-shadow: var(--shadow); }
+
+    /* 單字與對話 */
+    .vocab-grid { display: grid; grid-template-columns: repeat(1, 1fr); gap: 10px; }
+    @media (min-width: 680px) { .vocab-grid { grid-template-columns: repeat(2, 1fr); } }
+    .vocab-item {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 12px; padding: 12px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
+    }
+    .dlg-item {
+      background: var(--surface-2); border: 1.5px solid var(--border);
+      border-radius: 12px; padding: 12px; margin-bottom: 8px;
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+      transition: all 0.18s; scroll-margin-top: 140px;
+    }
+    .dlg-item.playing { border-color: var(--vermilion); background: var(--vermilion-soft); }
+
+    /* 測驗與回饋 */
+    .opt-btn {
+      width: 100%; min-height: 46px; padding: 10px 14px; text-align: left;
+      border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2);
+      font-size: 14px; font-weight: 500; margin-bottom: 8px;
+    }
+    .opt-btn:hover { border-color: var(--indigo); }
+    .feedback { padding: 12px; border-radius: 10px; font-size: 13px; margin-top: 8px; }
+    .feedback.ok { background: var(--matcha-soft); color: var(--matcha); border: 1px solid var(--matcha); }
+    .feedback.err { background: var(--vermilion-soft); color: var(--vermilion); border: 1px solid var(--vermilion); }
+
+    /* 仿真閱讀卡片 */
+    .read-card { border-radius: 14px; padding: 16px; white-space: pre-line; font-family: var(--font-jp); font-size: 16px; line-height: 1.8; }
+    .read-sign { background: var(--indigo-soft); border: 2px solid var(--indigo); }
+    .read-menu { background: var(--gold-soft); border: 2px solid var(--gold); }
+    .read-receipt { background: var(--surface-2); border: 2px dashed var(--text-muted); font-family: ui-monospace, monospace; }
+    .read-msg { background: var(--matcha-soft); border: 2px solid var(--matcha); }
+    .chip {
+      min-height: 42px; padding: 6px 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface);
+      font-family: var(--font-jp); font-size: 14px; font-weight: 600;
+    }
+    .chip.picked { background: var(--indigo); color: #fff; border-color: var(--indigo); }
+
+    /* Apple Pencil 手寫畫板 */
+    .write-layout { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; }
+    .canvas-box {
+      width: 284px; height: 284px; max-width: 100%;
+      border-radius: 16px; border: 2px solid var(--indigo);
+      background: var(--bg); overflow: hidden; flex-shrink: 0;
+      -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+    }
+    #writingCanvas {
+      width: 100%; height: 100%; display: block;
+      touch-action: none;
+      -webkit-user-select: none; user-select: none;
+      -webkit-touch-callout: none;
+      cursor: crosshair;
+    }
+    .scramble-zone {
+      min-height: 56px; padding: 10px; border-radius: 12px;
+      border: 2px dashed var(--border); background: var(--surface-2);
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0;
+    }
+
+    /* 彈窗 Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 70;
+      background: rgba(0, 0, 0, 0.5); backdrop-filter: blur(2px);
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-panel {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; width: 100%; max-width: 720px; max-height: 88vh;
+      overflow-y: auto; padding: 18px; box-shadow: 0 20px 50px rgba(0,0,0,0.28);
+    }
+
+    #toast {
+      position: fixed; bottom: calc(20px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%);
+      z-index: 90; background: var(--indigo); color: #fff;
+      padding: 10px 18px; border-radius: 12px; font-size: 13px; font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.25); max-width: 90vw; text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== 頂部主控列 ==================== -->
+  <header class="header-wrap safe-top">
+    <div class="topbar safe-x">
+      <div class="topbar-left">
+        <button class="ctrl-btn" onclick="toggleSidebar(true)" aria-label="展開 90 天課程">☰ 90天</button>
+        <div style="min-width:0;">
+          <div class="topbar-title" id="topDayTitle">Day 1｜五十音清音與日常寒暄</div>
+          <div class="topbar-sub" id="topDaySub">第 1 個月・生存基礎與旅遊初體驗</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button class="ctrl-btn compact" onclick="toggleSubbar()" id="subbarToggleBtn" title="收合/展開操作條">▲ 控制</button>
+        <button class="ctrl-btn compact" onclick="openModal('vocabModal')">📚 口袋本</button>
+        <button class="ctrl-btn compact" onclick="openStatsModal()">📊 統計</button>
+        <button class="ctrl-btn compact" onclick="openModal('backupModal')">⚙️ 備份</button>
+        <button class="ctrl-btn compact" onclick="toggleTheme()" id="themeBtn">🌙</button>
+      </div>
+    </div>
+
+    <!-- 第二列：60 分鐘計時器＋全域語速/停頓＋主動回憶遮罩（可收合） -->
+    <div class="subbar-wrap" id="subbarWrap">
+      <div class="subbar safe-x">
+        <!-- 60 分鐘連動計時器 -->
+        <div class="timer-chip">
+          <span id="timerLabel" style="font-size:11px;opacity:0.9;">暖身10m</span>
+          <span class="timer-time" id="timerDisplay">10:00</span>
+          <button class="t-mini" onclick="adjustTimer(-60)">-1</button>
+          <button class="t-mini" onclick="adjustTimer(60)">+1</button>
+          <button class="t-mini play" id="timerPlayBtn" onclick="toggleTimer()">▶</button>
+          <button class="t-mini" onclick="resetTimer()">↺</button>
+        </div>
+
+        <!-- 三段全域語速切換 -->
+        <div class="pill-group" role="group" aria-label="全域語速">
+          <button class="pill-btn rate-btn active" data-rate="1" onclick="SpeechEngine.setRate(1)">1.0x</button>
+          <button class="pill-btn rate-btn" data-rate="0.75" onclick="SpeechEngine.setRate(0.75)">0.75x</button>
+          <button class="pill-btn rate-btn" data-rate="0.55" onclick="SpeechEngine.setRate(0.55)">0.55x 慢速</button>
+        </div>
+
+        <!-- 跟讀停頓選單 -->
+        <label style="display:inline-flex;align-items:center;gap:5px;font-weight:600;color:var(--text-muted);">
+          <span>停頓</span>
+          <select id="pauseSelect" class="voice-select" onchange="SpeechEngine.setPauseMode(this.value)">
+            <option value="0">關閉 (0s)</option>
+            <option value="2">2 秒</option>
+            <option value="3" selected>3 秒</option>
+            <option value="5">5 秒</option>
+            <option value="auto">依句長自動</option>
+          </select>
+        </label>
+
+        <!-- 主動回憶遮罩 -->
+        <div class="mask-checks">
+          <label><input type="checkbox" id="chkKana" onchange="updatePrefs()" /> 假名</label>
+          <label><input type="checkbox" id="chkRomaji" onchange="updatePrefs()" /> 拼音</label>
+          <label><input type="checkbox" id="chkZh" onchange="updatePrefs()" /> 中文</label>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 90 天課程側邊抽屜 ==================== -->
+  <div id="sidebarBackdrop" class="sidebar-backdrop hidden" onclick="toggleSidebar(false)"></div>
+  <aside id="sidebar" class="sidebar">
+    <div class="sidebar-head">
+      <strong style="color:var(--indigo);font-size:15px;">90 天課程導覽</strong>
+      <button class="ctrl-btn compact" onclick="toggleSidebar(false)">✕ 關閉</button>
+    </div>
+    <div class="sidebar-months">
+      <button class="ctrl-btn compact sbm-btn active" data-m="1" onclick="setSidebarMonth(1)">1月 (1-30)</button>
+      <button class="ctrl-btn compact sbm-btn" data-m="2" onclick="setSidebarMonth(2)">2月 (31-60)</button>
+      <button class="ctrl-btn compact sbm-btn" data-m="3" onclick="setSidebarMonth(3)">3月 (61-90)</button>
+    </div>
+    <div class="sidebar-list" id="sidebarList"></div>
+  </aside>
+
+  <!-- ==================== 主要內容區 ==================== -->
+  <main class="app-shell safe-x safe-bottom">
+    <div class="main-area">
+      <!-- 語音引擎診斷與選擇列 -->
+      <div class="voice-bar">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span style="font-weight:700;color:var(--indigo);" id="voiceStatusText">語音偵測中...</span>
+          <select id="voiceSelect" class="voice-select" onchange="SpeechEngine.selectVoice(this.value)"></select>
+          <label style="display:inline-flex;align-items:center;gap:4px;font-size:11px;cursor:pointer;">
+            <input type="checkbox" id="beepToggle" checked onchange="SpeechEngine.setBeep(this.checked)" />
+            提示音
+          </label>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="ctrl-btn compact primary" onclick="SpeechEngine.unlockAndTest()">🔊 測試發音／解鎖音訊</button>
+          <button class="ctrl-btn compact accent" onclick="SpeechEngine.stop()">■ 停止播放</button>
+        </div>
+      </div>
+
+      <!-- 若未偵測到日文語音的溫和引導 -->
+      <div id="noVoiceHint" class="hidden card" style="background:var(--gold-soft);border-color:var(--gold);font-size:13px;">
+        <strong>尚未偵測到高音質日文語音：</strong>請在 iPad 前往
+        <code>設定 → 輔助使用 → 朗讀內容 → 聲音 → 日文 → 下載強化版（Kyoko / Otoya）</code>，下載完成後重新整理此頁面即可獲得更自然的慢速跟讀效果。
+      </div>
+
+      <!-- 跟讀停頓倒數條（播放中顯示） -->
+      <div id="shadowCountdownBox" class="shadow-bar hidden">
+        <div class="shadow-bar-top">
+          <span id="shadowCountdownLabel">🗣️ 輪到你跟讀！</span>
+          <span id="shadowCountdownSec">3.0s</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="shadowCountdownFill" style="width:100%"></div></div>
+      </div>
+
+      <!-- 課程標頭卡片 -->
+      <div class="card">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+            <span class="badge" id="lCat">分類</span>
+            <span class="badge gold" id="lMinBadge">已學 0 分</span>
+            <span class="badge matcha hidden" id="lDoneBadge">✓ 今日已完成</span>
+          </div>
+          <span style="font-size:12px;color:var(--text-muted);" id="lProgressMini">Day 1 / 90</span>
+        </div>
+        <h2 style="font-size:20px;font-weight:700;color:var(--indigo);" id="lTitle">Day 1｜五十音清音與日常寒暄</h2>
+        <p style="font-size:13px;color:var(--text-muted);margin-top:4px;" id="lGoal"></p>
+        <div style="margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--indigo-soft);font-size:13px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <div><strong>核心文法：</strong><span class="font-jp" id="lGrammar"></span></div>
+          <button class="ctrl-btn compact" onclick="speakGrammarExample()">🔊 例句</button>
+        </div>
+
+        <!-- 五大模組分頁 -->
+        <div class="module-tabs">
+          <button class="mod-tab active" data-tab="warmup" onclick="switchTab('warmup')"><span>🔥 暖身</span><small>10m</small></button>
+          <button class="mod-tab" data-tab="listen" onclick="switchTab('listen')"><span>🎧 聽</span><small>15m</small></button>
+          <button class="mod-tab" data-tab="speak" onclick="switchTab('speak')"><span>🗣️ 說</span><small>15m</small></button>
+          <button class="mod-tab" data-tab="read" onclick="switchTab('read')"><span>📖 讀</span><small>10m</small></button>
+          <button class="mod-tab" data-tab="write" onclick="switchTab('write')"><span>✍️ 寫</span><small>10m</small></button>
+        </div>
+      </div>
+
+      <!-- 動態模組主體 -->
+      <div id="moduleBody"></div>
+
+      <!-- 每日個人筆記 -->
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <strong style="font-size:14px;color:var(--indigo);">📝 今日個人學習筆記（自動儲存）</strong>
+          <span style="font-size:11px;color:var(--text-muted);" id="noteSavedText">已同步</span>
+        </div>
+        <textarea id="dayNoteInput" rows="3" placeholder="寫下今天易錯的音、想多練習的替換句或旅遊備忘..." oninput="saveNote(this.value)" style="width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--surface-2);font-size:13px;outline:none;resize:vertical;"></textarea>
+      </div>
+
+      <!-- 底部換天操作列 -->
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button class="ctrl-btn" style="flex:1;" id="prevBtn" onclick="openDay(state.currentDay - 1)">← 前一天</button>
+        <button class="ctrl-btn matcha" style="flex:1.3;" onclick="completeEntireDay()">✓ 標記完成 Day <span id="doneBtnDay">1</span></button>
+        <button class="ctrl-btn primary" style="flex:1;" id="nextBtn" onclick="openDay(state.currentDay + 1)">下一天 →</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== 單字口袋本 Modal ==================== -->
+  <div id="vocabModal" class="modal-backdrop hidden" onclick="if(event.target===this)closeModal('vocabModal')">
+    <div class="modal-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3 style="font-size:17px;font-weight:700;color:var(--indigo);">📚 單字口袋本（依當前語速朗讀）</h3>
+        <button class="ctrl-btn compact" onclick="closeModal('vocabModal')">✕</button>
+      </div>
+      <input type="search" id="vocabSearch" placeholder="搜尋日文、假名、羅馬拼音或中文..." oninput="renderVocabModal()" style="width:100%;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--border);background:var(--surface-2);font-size:13px;margin-bottom:10px;outline:none;" />
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;">
+        <button class="ctrl-btn compact vf-btn active" data-f="all" onclick="setVocabFilter('all')">全部</button>
+        <button class="ctrl-btn compact vf-btn" data-f="fav" onclick="setVocabFilter('fav')">★ 收藏</button>
+        <button class="ctrl-btn compact vf-btn" data-f="m1" onclick="setVocabFilter('m1')">1月</button>
+        <button class="ctrl-btn compact vf-btn" data-f="m2" onclick="setVocabFilter('m2')">2月</button>
+        <button class="ctrl-btn compact vf-btn" data-f="m3" onclick="setVocabFilter('m3')">3月</button>
+      </div>
+      <div id="vocabModalList" style="display:flex;flex-direction:column;gap:8px;"></div>
+    </div>
+  </div>
+
+  <!-- ==================== 原生 SVG 統計圖表 Modal ==================== -->
+  <div id="statsModal" class="modal-backdrop hidden" onclick="if(event.target===this)closeModal('statsModal')">
+    <div class="modal-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h3 style="font-size:17px;font-weight:700;color:var(--indigo);">📊 90 天學習統計報告</h3>
+        <button class="ctrl-btn compact" onclick="closeModal('statsModal')">✕</button>
+      </div>
+      <div id="statsBody"></div>
+    </div>
+  </div>
+
+  <!-- ==================== JSON 備份與還原 Modal ==================== -->
+  <div id="backupModal" class="modal-backdrop hidden" onclick="if(event.target===this)closeModal('backupModal')">
+    <div class="modal-panel" style="max-width:560px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3 style="font-size:17px;font-weight:700;color:var(--indigo);">⚙️ 進度備份與還原（JSON）</h3>
+        <button class="ctrl-btn compact" onclick="closeModal('backupModal')">✕</button>
+      </div>
+      <p style="font-size:12px;color:var(--text-muted);margin-bottom:10px;">上次備份時間：<strong id="lastBackupText">尚未備份</strong></p>
+      <div style="display:grid;gap:8px;margin-bottom:12px;">
+        <button class="ctrl-btn primary" onclick="exportJsonFile()">📤 匯出 .json 備份檔</button>
+        <button class="ctrl-btn" onclick="copyJsonBackup()">📋 複製 JSON 字串備份（iPad 方便存備忘錄/檔案）</button>
+        <label class="ctrl-btn matcha" style="cursor:pointer;">
+          📥 從 .json 檔案匯入還原
+          <input type="file" accept="application/json" onchange="importJsonFile(event)" class="hidden" />
+        </label>
+      </div>
+      <textarea id="pasteJsonArea" rows="4" placeholder="或在此貼上備份的 JSON 字串，再點下方還原..." style="width:100%;padding:10px;border-radius:10px;border:1px solid var(--border);background:var(--surface-2);font-size:12px;font-family:ui-monospace,monospace;"></textarea>
+      <div style="display:flex;gap:8px;margin-top:8px;">
+        <button class="ctrl-btn primary" style="flex:1;" onclick="restoreFromPaste()">貼上還原</button>
+        <button class="ctrl-btn" style="color:var(--vermilion);border-color:var(--vermilion);" onclick="confirmReset()">重設進度</button>
+      </div>
+      <div id="resetBox" class="hidden" style="margin-top:10px;padding:10px;border-radius:10px;background:var(--vermilion-soft);border:1px solid var(--vermilion);font-size:12px;">
+        <p style="color:var(--vermilion);font-weight:700;margin-bottom:6px;">確定清除全部 90 天進度、筆記與收藏？</p>
+        <button class="ctrl-btn accent compact" onclick="doReset()">確認清除</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="hidden"></div>
+
+  <script>
+    // =========================================================================
+    // 1. 完整 90 天互不重複真實日常與旅遊課程資料（Day 1 ~ Day 90）
+    // =========================================================================
+    const RAW_90 = [
+      // === 第 1 個月：生存基礎與旅遊初體驗（Day 1–30） ===
+      ['五十音清音與日常寒暄','基礎寒暄','〜は〜です（A是B）',[['おはよう','おはよう','ohayou','早安'],['こんにちは','こんにちは','konnichiwa','你好'],['すみません','すみません','sumimasen','不好意思'],['ありがとう','ありがとう','arigatou','謝謝'],['はい','はい','hai','好的/是']],['旅人','こんにちは！','こんにちは','konnichiwa','你好！','店員','いらっしゃいませ。','いらっしゃいませ','irasshaimase','歡迎光臨。','旅人','すみません、お願いします。','すみません、おねがいします','sumimasen, onegaishimasu','不好意思，麻煩您。','店員','ありがとうございます。','ありがとうございます','arigatou gozaimasu','非常感謝您。'],['あ','a',3],['い','i',2],'sign','いらっしゃいませ！\nただいま 営業中 です。'],
+      ['數字 1～100 與價格詢問','數字金額','いくらですか（多少錢）',[['いくら','いくら','ikura','多少錢'],['百円','ひゃくえん','hyakuen','一百日圓'],['千円','せんえん','senen','一千日圓'],['五百円','ごひゃくえん','gohyakuen','五百日圓'],['全部で','ぜんぶで','zenbu de','總共']],['客','これはいくらですか。','これはいくらですか','kore wa ikura desu ka','這個多少錢？','店','五百円です。','ごひゃくえんです','gohyakuen desu','五百日圓。','客','二つお願いします。','ふたつおねがいします','futatsu onegaishimasu','麻煩兩個。','店','全部で千円です。','ぜんぶでせんえんです','zenbu de senen desu','總共一千日圓。'],['円','えん',4],['千','せん',3],'receipt','おにぎり　¥180\nお茶　　　¥150\n合計　　　¥330'],
+      ['時間星期與營業時間','時間日期','〜から〜まで（從〜到〜）',[['今何時','いまなんじ','ima nanji','現在幾點'],['今日','きょう','kyou','今天'],['明日','あした','ashita','明天'],['休み','やすみ','yasumi','公休'],['何時','なんじ','nanji','幾點']],['客','今何時ですか。','いまなんじですか','ima nanji desu ka','現在幾點？','人','三時半です。','さんじはんです','sanjihan desu','三點半。','客','お店は何時までですか。','おみせはなんじまでですか','omise wa nanji made desu ka','店開到幾點？','人','八時までです。','はちじまでです','hachiji made desu','開到八點。'],['時','じ',10],['今','いま',4],'sign','営業時間：10:00〜20:00\n定休日：水曜日'],
+      ['自我介紹與國籍','自我介紹','〜から来ました（來自〜）',[['台湾','たいわん','taiwan','台灣'],['名前','なまえ','namae','名字'],['会社員','かいしゃいん','kaishain','上班族'],['初めて','はじめて','hajimete','第一次'],['よろしく','よろしく','yoroshiku','請多指教']],['A','はじめまして。','はじめまして','hajimemashite','初次見面。','B','台湾から来ました。','たいわんからきました','taiwan kara kimashita','我來自台灣。','A','お名前は何ですか。','おなまえはなんですか','onamae wa nan desu ka','請問名字是？','B','よろしくお願いします。','よろしくおねがいします','yoroshiku onegaishimasu','請多指教。'],['名','めい',6],['私','わたし',7],'msg','はじめまして！\n台湾から来ました。'],
+      ['機場報到與行李託運','機場入境','預けたいです（想託運）',[['航空券','こうくうけん','koukuuken','機票'],['搭乗口','とうじょうぐち','toujouguchi','登機門'],['荷物','にもつ','nimotsu','行李'],['窓側','まどがわ','madogawa','靠窗'],['パスポート','パスポート','pasupooto','護照']],['係','パスポートをお願いします。','パスポートをおねがいします','pasupooto o onegaishimasu','請出示護照。','旅','はい、どうぞ。','はい、どうぞ','hai, douzo','好的請拿去。','係','窓側がいいですか。','まどがわがいいですか','madogawa ga ii desu ka','喜歡靠窗嗎？','旅','はい、窓側でお願いします。','はい、まどがわでおねがいします','hai, madogawa de onegaishimasu','好的，麻煩靠窗。'],['空','そら',8],['窓','まど',11],'sign','搭乗口：Gate 12\n搭乗開始：14:20'],
+      ['機場入境海關問答','機場入境','観光です（來觀光的）',[['観光','かんこう','kankou','觀光'],['滞在','たいざい','taizai','停留'],['五日間','いつかかん','itsukakan','五天'],['ホテル','ホテル','hoteru','飯店'],['目的','もくてき','mokuteki','目的']],['官','目的は何ですか。','もくてきはなんですか','mokuteki wa nan desu ka','入境目的是什麼？','旅','観光です。','かんこうです','kankou desu','來觀光的。','官','何日間ですか。','なにちかんですか','nanichikan desu ka','會停留幾天？','旅','五日間滞在します。','いつかかんたいざいします','itsukakan taizai shimasu','停留五天。'],['入','にゅう',2],['出','しゅつ',5],'sign','手荷物受取所 →\n入国審査 ↓'],
+      ['交通 IC 卡購買與儲值','電車交通','チャージしたいです（想儲值）',[['券売機','けんばいき','kenbaiki','售票機'],['チャージ','チャージ','chaaji','儲值'],['切符','きっぷ','kippu','車票'],['残高','ざんだか','zandaka','餘額'],['改札','かいさつ','kaisatsu','驗票口']],['旅','チャージしたいです。','チャージしたいです','chaaji shitai desu','我想儲值。','員','あちらの券売機へどうぞ。','あちらのけんばいきへどうぞ','achira no kenbaiki e douzo','請到那邊的售票機。','旅','いくら入れますか。','いくらいれますか','ikura iremasu ka','要儲多少呢？','員','三千円入れておきます。','さんぜんえんいれておきます','sanzenen irete okimasu','先儲三千日圓。'],['切','き',4],['駅','えき',14],'sign','ICカードチャージ機\nSuica / PASMO'],
+      ['電車問路與月台確認','電車交通','〜はどこですか（〜在哪裡）',[['何番線','なんばんせん','nanbansen','幾號月台'],['まっすぐ','まっすぐ','massugu','直走'],['右','みぎ','migi','右邊'],['左','ひだり','hidari','左邊'],['ホーム','ホーム','hoomu','月台']],['旅','渋谷行きは何番線ですか。','しぶやいきはなんばんせんですか','shibuyaiki wa nanbansen desu ka','往澀谷第幾月台？','員','三番線です。','さんばんせんです','sanbansen desu','三號月台。','旅','遠いですか。','とおいですか','tooi desu ka','會很遠嗎？','員','まっすぐ行って右です。','まっすぐいってみぎです','massugu itte migi desu','直走後往右。'],['右','みぎ',5],['左','ひだり',5],'sign','← 新宿方面（2番線）\n渋谷方面（3番線）→'],
+      ['電車轉乘與出口查詢','電車交通','乗り換えはありますか（需轉乘嗎）',[['乗り換え','のりかえ','norikae','轉乘'],['直通','ちょくつう','chokutsuu','直達'],['出口','でぐち','deguchi','出口'],['東口','ひがしぐち','higashiguchi','東口'],['急行','きゅうこう','kyuukou','急行列車']],['旅','乗り換えはありますか。','のりかえはありますか','norikae wa arimasu ka','需要轉乘嗎？','員','いいえ、直通です。','いいえ、ちょくつうです','iie, chokutsuu desu','不用，直達車。','旅','東口はどちらですか。','ひがしぐちはどちらですか','higashiguchi wa dochira desu ka','東口往哪邊？','員','階段を降りて左です。','かいだんをおりてひだりです','kaidan o orite hidari desu','下樓梯後左轉。'],['乗','の',9],['降','お',10],'sign','各駅停車 / 急行\n東口 EXIT →'],
+      ['計程車搭乘與下車','交通移動','ここで止めてください（請停這）',[['ここまで','ここまで','koko made','到這裡'],['止める','とめる','tomeru','停車'],['トランク','トランク','toranku','後車廂'],['自動ドア','じどうドア','jidou doa','自動門'],['住所','じゅうしょ','juusho','地址']],['客','ここまでお願いします。','ここまでおねがいします','koko made onegaishimasu','麻煩載我到這裡。','司','荷物はトランクへどうぞ。','にもつはトランクへどうぞ','nimotsu wa toranku e douzo','行李放後車廂。','客','ここで止めてください。','ここでとめてください','koko de tomete kudasai','請在這裡停。','司','お忘れ物のないように。','おわすれもののないように','owasuremono no nai you ni','請別忘了東西。'],['車','くるま',7],['止','と',4],'sign','自動ドア\n手で開けないでください'],
+      ['飯店辦理入住','飯店住宿','予約しています（我有預約）',[['チェックイン','チェックイン','chekkuin','入住'],['予約','よやく','yoyaku','預約'],['朝食','ちょうしょく','choushoku','早餐'],['鍵','かぎ','kagi','鑰匙'],['何階','なんがい','nangai','幾樓']],['客','チェックインお願いします。','チェックインおねがいします','chekkuin onegaishimasu','麻煩辦理入住。','前','お名前をお願いします。','おなまえをおねがいします','onamae o onegaishimasu','請問您的大名。','客','予約しています。','よやくしています','yoyaku shite imasu','我有預約。','前','お部屋は五階です。','おへやはごかいです','oheya wa gokai desu','房間在五樓。'],['泊','はく',8],['朝','あさ',12],'sign','朝食会場：2階（7:00〜10:00）'],
+      ['飯店寄放行李與 Wi-Fi','飯店住宿','預かってもらえますか（可寄放嗎）',[['預ける','あずける','azukeru','寄放'],['電波','でんぱ','denpa','訊號'],['パスワード','パスワード','pasuwaado','密碼'],['エレベーター','エレベーター','erebeetaa','電梯'],['ロビー','ロビー','robii','大廳']],['客','荷物を預かってもらえますか。','にもつをあずかってもらえますか','nimotsu o azukatte moraemasu ka','可以幫我寄放行李嗎？','前','はい、お預かりします。','はい、おあずかりします','hai, oazukari shimasu','好的，沒問題。','客','Wi-Fiのパスワードは何ですか。','ワイファイのパスワードはなんですか','waifai no pasuwaado wa nan desu ka','請問 Wi-Fi 密碼是？','前','カードキーに書いてあります。','カードキーにかいてあります','kaadokii ni kaite arimasu','寫在房卡上了。'],['安','あん',6],['鍵','かぎ',17],'msg','Wi-Fi Password:\nhotel2026stay'],
+      ['飯店退房與道別','飯店住宿','チェックアウトお願いします',[['チェックアウト','チェックアウト','chekkuauto','退房'],['延長','えんちょう','enchou','延後'],['ありがとう','ありがとう','arigatou','謝謝'],['楽しかった','たのしかった','tanoshikatta','很開心'],['忘れ物','わすれもの','wasuremono','遺落物']],['客','チェックアウトお願いします。','チェックアウトおねがいします','chekkuauto onegaishimasu','麻煩辦理退房。','前','ご滞在はいかがでしたか。','ごたいざいはいかがでしたか','gotaizai wa ikaga deshita ka','住得還習慣嗎？','客','とても快適でした！','とてもかいてきでした','totemo kaiteki deshita','非常舒適！','前','またのお越しをどうぞ。','またのおこしをどうぞ','mata no okoshi o douzo','歡迎下次再來。'],['楽','たの',13],['帰','かえ',10],'sign','チェックアウト：11:00\nフロントへご返却ください'],
+      ['超商加熱與袋子詢問','超商購物','袋はいりません（不用袋子）',[['袋','ふくろ','fukuro','袋子'],['温める','あたためる','atatameru','加熱'],['お箸','おはし','ohashi','筷子'],['お弁当','おべんとう','obentou','便當'],['レシート','レシート','reshiito','收據']],['店','お弁当温めますか。','おべんとうあたためますか','obentou atatamemasu ka','便當要加熱嗎？','客','はい、お願いします。','はい、おねがいします','hai, onegaishimasu','好的，麻煩您。','店','レジ袋はご利用ですか。','レジぶくろはごりようですか','rejibukuro wa goriyou desu ka','要買塑膠袋嗎？','客','いいえ、袋はいりません。','いいえ、ふくろはいりません','iie, fukuro wa irimasen','不用，不需要袋子。'],['袋','ふくろ',11],['温','あたた',12],'receipt','おにぎり　¥160\nレジ袋　　¥3\n合計　　　¥163'],
+      ['拉麵店點餐與硬度調整','美食點餐','かためでお願いします（偏硬）',[['麺','めん','men','麵條'],['かため','かため','katame','偏硬'],['ふつう','ふつう','futsuu','普通'],['替え玉','かえだま','kaedama','加麵'],['味付け玉子','あじつけたまご','ajitsuke tamago','溏心蛋']],['店','麺の硬さはどうしますか。','めんのかたさはどうしますか','men no katasa wa dou shimasu ka','麵硬度要怎麼調整？','客','かためでお願いします。','かためでおねがいします','katame de onegaishimasu','麻煩偏硬。','店','味はどうしますか。','あじはどうしますか','aji wa dou shimasu ka','湯頭濃度呢？','客','普通で大丈夫です。','ふつうでだいじょうぶです','futsuu de daijoubu desu','普通就可以。'],['麺','めん',16],['食','しょく',9],'menu','麺：かため / ふつう / やわらかめ\n替え玉：150円'],
+      ['居酒屋入座與乾杯','美食點餐','とりあえず（總之先）',[['乾杯','かんぱい','kanpai','乾杯'],['生ビール','なまビール','nama biiru','生啤酒'],['おかわり','おかわり','okawari','續杯'],['焼き鳥','やきとり','yakitori','串燒'],['お通し','おとおし','otooshi','開胃小菜']],['客','二人です。空いていますか。','ふたりです。あいていますか','futari desu. aite imasu ka','兩位，有空位嗎？','店','どうぞ、お席へ。','どうぞ、おせきへ','douzo, oseki e','請入座。','客','生ビールを二つお願いします。','なまビールをふたつおねがいします','nama biiru o futatsu onegaishimasu','麻煩兩杯生啤酒。','全員','乾杯！','かんぱい','kanpai','乾杯！'],['酒','さけ',10],['杯','ぱい',8],'menu','生ビール　500円\n焼き鳥盛合せ 1,200円'],
+      ['家庭餐廳點餐與續杯','美食點餐','おすすめは何ですか',[['ドリンクバー','ドリンクバー','dorinkubaa','飲料吧'],['定食','ていしょく','teishoku','定食'],['ハンバーグ','ハンバーグ','hanbaagu','漢堡排'],['水','みず','mizu','水'],['呼ぶ','よぶ','yobu','呼叫']],['客','おすすめは何ですか。','おすすめはなんですか','osusume wa nan desu ka','有什麼推薦？','店','チーズハンバーグが人気です。','チーズハンバーグがにんきです','chiizu hanbaagu ga ninki desu','起司漢堡排很受歡迎。','客','それを二つください。','それをふたつください','sore o futatsu kudasai','請給我兩份。','店','ドリンクバーもどうぞ。','ドリンクバーもどうぞ','dorinkubaa mo douzo','飲料吧也請慢用。'],['水','みず',4],['味','あじ',8],'menu','★ チーズハンバーグ 980円\nドリンクバー +250円'],
+      ['客製需求：去蔥少冰過敏','美食點餐','〜抜きで（不要加〜）',[['氷なし','こおりなし','koori nashi','去冰'],['少なめ','すくなめ','sukuname','少一點'],['ネギ抜き','ねぎぬき','negi nuki','不加蔥'],['アレルギー','アレルギー','arerugii','過敏'],['持ち帰り','もちかえり','mochikaeri','外帶']],['客','ネギ抜きにできますか。','ねぎぬきにできますか','negi nuki ni dekimasu ka','可以不要加蔥嗎？','店','はい、大丈夫です。','はい、だいじょうぶです','hai, daijoubu desu','可以，沒問題。','客','エビのアレルギーがあります。','エビのアレルギーがあります','ebi no arerugii ga arimasu','我對蝦子過敏。','客','お茶は氷なしでお願いします。','おちゃはこおりなしでおねがいします','ocha wa koori nashi de onegaishimasu','茶請去冰。'],['氷','こおり',5],['少','すく',4],'menu','氷：普通 / 少なめ / なし'],
+      ['逛街尺寸與試穿','逛街購物','試着できますか（可以試穿嗎）',[['試着','しちゃく','shichaku','試穿'],['試着室','しちゃくしつ','shichakushitsu','試衣間'],['大きい','おおきい','ookii','大的'],['小さい','ちいさい','chiisai','小的'],['他の色','ほかのいろ','hoka no iro','其他顏色']],['客','これを試着できますか。','これをしちゃくできますか','kore o shichaku dekimasu ka','這個可以試穿嗎？','店','試着室はあちらです。','しちゃくしつはあちらです','shichakushitsu wa achira desu','試衣間在那邊。','客','大きいサイズはありますか。','おおきいサイズはありますか','ookii saizu wa arimasu ka','有大一號的尺寸嗎？','店','Lサイズをお持ちします。','エルサイズをおもちします','eru saizu o omochi shimasu','幫您拿 L 號。'],['大','おお',3],['色','いろ',6],'sign','試着室のご案内\n一度に 3点 まで'],
+      ['藥妝店採買與詢問','藥妝採買','〜はありますか（有〜嗎）',[['風邪薬','かぜぐすり','kazegusuri','感冒藥'],['目薬','めぐすり','megusuri','眼藥水'],['絆創膏','ばんそうこう','bansoukou','OK 繃'],['食後','しょくご','shokugo','飯後'],['頭痛','ずつう','zutsuu','頭痛']],['客','風邪薬はありますか。','かぜぐすりはありますか','kazegusuri wa arimasu ka','有感冒藥嗎？','店','こちらがよく効きます。','こちらがよくききます','kochira ga yoku kikimasu','這款很有效。','客','いつ飲めばいいですか。','いつのめばいいですか','itsu nomeba ii desu ka','什麼時候吃？','店','食後に飲んでください。','しょくごにのんでください','shokugo ni nonde kudasai','請在飯後吃。'],['薬','くすり',16],['痛','いた',12],'sign','用法：15歳以上 1回2錠\n食後に服用'],
+      ['免稅退稅櫃檯手續','免稅退稅','免税できますか（可退稅嗎）',[['免税','めんぜい','menzei','免稅'],['税抜','ぜいぬき','zeinuki','未稅'],['税込','ぜいこみ','zeikomi','含稅'],['開封','かいふう','kaifuu','拆封'],['消耗品','しょうもうひん','shoumouhin','消耗品']],['客','免税できますか。','めんぜいできますか','menzei dekimasu ka','可以免稅嗎？','店','パスポートをお願いします。','パスポートをおねがいします','pasupooto o onegaishimasu','請出示護照。','店','消耗品は開封しないでください。','しょうもうひんはかいふうしないでください','shoumouhin wa kaifuu shinaide kudasai','消耗品請勿開封。','客','分かりました。','わかりました','wakarimashita','明白了。'],['税','ぜい',12],['包','つつ',5],'sign','TAX FREE 免税\n税抜 5,000円 以上'],
+      ['付款方式與電子支付','支付結帳','カード使えますか（可刷卡嗎）',[['現金','げんきん','genkin','現金'],['クレジットカード','クレジットカード','kurejitto kaado','信用卡'],['タッチ決済','タッチけっさい','tacchi kessai','感應支付'],['別々','べつべつ','betsubetsu','分開付'],['領収書','りょうしゅうしょ','ryoushuusho','收據']],['客','カードは使えますか。','カードはつかえますか','kaado wa tsukaemasu ka','可以刷卡嗎？','店','はい、タッチ決済もOKです。','はい、タッチけっさいもOKです','hai, tacchi kessai mo OK desu','可以，感應支付也行。','客','Apple Payでお願いします。','アップルペイでおねがいします','appuru pei de onegaishimasu','麻煩用 Apple Pay。','店','レシートをどうぞ。','レシートをどうぞ','reshiito o douzo','收據給您。'],['払','はら',5],['金','かね',8],'sign','お支払い：\n現金 / カード / Apple Pay'],
+      ['神社寺廟參拜禮儀','景點觀光','お参りします（參拜）',[['お守り','おまもり','omamori','御守'],['鳥居','とりい','torii','鳥居'],['お賽銭','おさいせん','osaisen','香油錢'],['おみくじ','おみくじ','omikuji','抽籤'],['大吉','だいきち','daikichi','大吉']],['旅','お守りをください。','おまもりをください','omamori o kudasai','請給我御守。','巫女','どれになさいますか。','どれになさいますか','dore ni nasaimasu ka','請問選哪一個？','旅','交通安全をお願いします。','こうつうあんぜんをおねがいします','koutsuu anzen o onegaishimasu','麻煩交通安全御守。','旅','大吉が出ました！','だいきちがでました','daikichi ga demashita','抽到大吉了！'],['神','かみ',9],['守','まも',6],'sign','参拝時間：6:00〜17:00\nお守り授与所：9:00〜'],
+      ['拍照禮儀與請路人幫忙','景點觀光','〜てもいいですか（可以〜嗎）',[['写真','しゃしん','shashin','照片'],['撮る','とる','toru','拍'],['禁止','きんし','kinshi','禁止'],['フラッシュ','フラッシュ','furasshu','閃光燈'],['チーズ','チーズ','chiizu','起司']],['旅','ここで写真を撮ってもいいですか。','ここでしゃしんをとってもいいですか','koko de shashin o totte mo ii desu ka','這裡可以拍照嗎？','係','はい、フラッシュは禁止です。','はい、フラッシュはきんしです','hai, furasshu wa kinshi desu','可以，但禁閃光燈。','旅','撮っていただけますか。','とっていただけますか','totte itadakemasu ka','可以幫我拍嗎？','人','いいですよ、チーズ！','いいですよ、チーズ','ii desu yo, chiizu','好喔，起司！'],['写','しゃ',5],['撮','と',15],'sign','本殿内：撮影禁止\nフラッシュ禁止'],
+      ['尋找廁所與充電插座','生活設施','コンセントはありますか',[['お手洗い','おてあらい','otearai','洗手間'],['多目的','たもくてき','tamokuteki','無障礙'],['充電','じゅうでん','juuden','充電'],['コンセント','コンセント','konsento','插座'],['無料','むりょう','muryou','免費']],['客','お手洗いはどこですか。','おてあらいはどこですか','otearai wa doko desu ka','請問洗手間在哪？','店','奥の左側にあります。','おくのひだりがわにあります','oku no hidarigawa ni arimasu','在裡面左邊。','客','コンセントのある席はありますか。','コンセントのあるせきはありますか','konsento no aru seki wa arimasu ka','有附插座的座位嗎？','店','窓側の席にあります。','まどがわのせきにあります','madogawa no seki ni arimasu','靠窗座位有。'],['手','て',4],['空','あ',8],'sign','FREE Wi-Fi\n電源コンセント完備'],
+      ['遺失物協尋與描述','緊急應變','〜をなくしました（弄丟了〜）',[['忘れ物','わすれもの','wasuremono','遺落物'],['財布','さいふ','saifu','錢包'],['黒い','くろい','kuroi','黑色'],['見つける','みつける','mitsukeru','找到'],['連絡先','れんらくさき','renrakusaki','聯絡方式']],['旅','忘れ物をしました。','わすれものをしました','wasuremono o shimashita','我掉了東西。','員','何をなくしましたか。','なにをなくしましたか','nani o nakushimashita ka','弄丟了什麼？','旅','黒い財布です。','くろいさいふです','kuroi saifu desu','黑色的錢包。','員','連絡先をお書きください。','れんらくさきをおかきください','renrakusaki o okaki kudasai','請寫下聯絡方式。'],['忘','わす',7],['黒','くろ',11],'sign','お忘れ物センター\n保管期間：1週間'],
+      ['街頭常用漢字看板速讀','閱讀強化','一秒看懂店面狀態',[['営業中','えいぎょうちゅう','eigyouchuu','營業中'],['準備中','じゅんびちゅう','junbichuu','準備中'],['満席','まんせき','manseki','客滿'],['禁煙','きんえん','kinen','禁菸'],['半額','はんがく','hangaku','半價']],['A','あ、営業中ですね。','あ、えいぎょうちゅうですね','a, eigyouchuu desu ne','啊，營業中呢。','B','でも満席みたいです。','でもまんせきみたいです','demo manseki mitai desu','可是好像客滿了。','店','十分でお席用意できます。','じゅっぷんでおせきよういできます','juppun de oseki youi dekimasu','十分鐘後有座位。','A','じゃあ待ちます。','じゃあまちます','jaa machimasu','那我們等。'],['営','えい',12],['禁','きん',13],'sign','【営業中】全席禁煙\nタイムセール 半額！'],
+      ['天氣變化與日常寒暄','天氣寒暄','〜ですね（是呢）',[['晴れ','はれ','hare','晴天'],['雨','あめ','ame','下雨'],['雪','ゆき','yuki','下雪'],['寒い','さむい','samui','寒冷'],['暖かい','あたたかい','atatakai','溫暖']],['A','今日は寒いですね。','きょうはさむいですね','kyou wa samui desu ne','今天好冷呢。','B','明日は雪かもしれません。','あしたはゆきかもしれません','ashita wa yuki kamoshiremasen','明天可能下雪。','A','傘を持っていきます。','かさをもっていきます','kasa o motte ikimasu','我會帶傘。','B','暖かくしてくださいね。','あたたかくしてくださいね','atatakaku shite kudasai ne','請穿暖一點。'],['雨','あめ',8],['雪','ゆき',11],'msg','東京：晴れ 12℃\n北海道：雪 -1℃'],
+      ['表達感謝與餐後禮儀','禮貌用語','ごちそうさまでした',[['美味しい','おいしい','oishii','好吃'],['最高','さいこう','saikou','最棒'],['お世話','おせわ','osewa','照顧'],['また来ます','またきます','mata kimasu','還會再來'],['親切','しんせつ','shinsetsu','親切']],['客','とても美味しかったです！','とてもおいしかったです','totemo oishikatta desu','非常好吃！','店','ありがとうございます。','ありがとうございます','arigatou gozaimasu','謝謝您。','客','ごちそうさまでした。','ごちそうさまでした','gochisousama deshita','謝謝招待。','店','また来てくださいね！','またきてくださいね','mata kite kudasai ne','下次再來喔！'],['好','す',6],['心','こころ',4],'msg','旅のメモ：\nまた絶対に行きたいお店！'],
+      ['Day 30 第1個月旅遊總模擬','月總驗收','綜合應用：機場至飯店購物',[['達成','たっせい','tassei','達成'],['自信','じしん','jishin','自信'],['お疲れ様','おつかれさま','otsukaresama','辛苦了'],['次','つぎ','tsugi','下一次'],['楽しい','たのしい','tanoshii','開心']],['自','三十日間お疲れ様でした！','さんじゅうにちかんおつかれさまでした','sanjuunichikan otsukaresama deshita','30 天辛苦了！','友','すごく上達しましたね！','すごくじょうたつしましたね','sugoku joutatsu shimashita ne','進步非常多呢！','自','自信がつきました。','じしんがつきました','jishin ga tsukimashita','變得有自信了。','自','来月も続けます！','らいげつもつづけます','raigetsu mo tsuzukemasu','下個月繼續！'],['完','かん',7],['祝','しゅく',9],'msg','🎉 恭喜完成第 1 個月！\n已解鎖生存基礎與旅遊初體驗。'],
+
+      // === 第 2 個月：生活進階與自由行暢通（Day 31–60） ===
+      ['電話預約與現場候補','預約候補','〜日に予約したいです',[['空席','くうせき','kuuseki','空位'],['候補','こうほ','kouho','候補'],['待ち時間','まちじかん','machijikan','等待時間'],['番号札','ばんごうふだ','bangoufuda','號碼牌'],['取消','とりけし','torikeshi','取消']],['客','明日の七時に予約したいです。','あしたのしちじによやくしたいです','ashita no shichiji ni yoyaku shitai desu','我想預約明天七點。','店','何名様でしょうか。','なんめいさまでしょうか','nanmeisama deshou ka','請問幾位呢？','客','二名です。禁煙席をお願いします。','にめいです。きんえんせきをおねがいします','nimei desu. kinenseki o onegaishimasu','兩位，麻煩禁菸席。','店','承りました。','うけたまわりました','uketamawarimashita','好的已登記。'],['約','やく',9],['席','せき',10],'sign','ただいま満席\n番号札を取ってお待ちください'],
+      ['點餐追加與結帳分帳','餐飲進階','追加でお願いします（追加）',[['追加','ついか','tsuika','追加'],['お代わり','おかわり','okawari','再來一份'],['割り勘','わりかん','warikan','AA制平分'],['小分け','こわけ','kowake','分裝'],['取り皿','とりざら','torizara','分享盤']],['客','取り皿を二枚ください。','とりざらをにまいください','torizara o nimai kudasai','請給兩個分享盤。','店','すぐお持ちします。','すぐおもちします','sugu omochi shimasu','馬上送來。','客','あとご飯を追加します。','あとごはんをついかします','ato gohan o tsuika shimasu','再追加一碗飯。','客','お会計は割り勘で。','おかいけいはわりかんで','okaikei wa warikan de','結帳我們平分。'],['皿','さら',5],['追','おい',9],'receipt','追加注文：ご飯 ¥200\nお一人様 ¥1,450'],
+      ['新幹線劃位與改票','長途交通','指定席と自由席',[['新幹線','しんかんせん','shinkansen','新幹線'],['指定席','していせき','shiteiseki','指定席'],['自由席','じゆうせき','jiyuuseki','自由席'],['通路側','つうろがわ','tsuurogawa','靠走道'],['変更','へんこう','henkou','改票']],['客','京都まで指定席を一つ。','きょうとまでしていせきをひとつ','kyoto made shiteiseki o hitotsu','到京都一張指定席。','員','窓側と通路側どちらがいいですか。','まどがわとつうろがわどちらがいいですか','madogawa to tsuurogawa dochira ga ii desu ka','靠窗還靠走道？','客','通路側でお願いします。','つうろがわでおねがいします','tsuurogawa de onegaishimasu','麻煩靠走道。','員','次の便に変更も可能です。','つぎのびんにへんこうもかのうです','tsugi no bin ni henkou mo kanou desu','也可改下一班。'],['新','しん',13],['変','へん',9],'sign','のぞみ 25号 東京→京都\n7号車 12番 C席'],
+      ['新幹線大型行李預約','長途交通','特大荷物（超過160cm）',[['特大荷物','とくだいにもつ','tokudai nimotsu','特大行李'],['置き場','おきば','okiba','放置區'],['事前予約','じぜんよやく','jizen yoyaku','事先預約'],['座席','ざせき','zaseki','座位'],['確認','かくにん','kakunin','確認']],['旅','特大荷物スペース付き座席をお願いします。','とくだいにもつスペースつきざせきをおねがいします','tokudai nimotsu supeesu tsuki zaseki o onegaishimasu','麻煩特大行李專用座。','員','最後尾の席をご用意します。','さいこうびのせきをごよういします','saikoubi no seki o goyoui shimasu','為您安排最後排座位。','旅','追加料金はありますか。','ついかりょうきんはありますか','tsuika ryoukin wa arimasu ka','有額外費用嗎？','員','いいえ、無料です。','いいえ、むりょうです','iie, muryou desu','不用，免費的。'],['置','お',13],['確','かく',15],'sign','特大荷物（3辺計160cm超）\n事前予約が必要です'],
+      ['租車取車與保險確認','自駕旅遊','運転します（駕駛）',[['レンタカー','レンタカー','rentakaa','租車'],['免許証','めんきょしょう','menkyoshou','駕照'],['翻訳文','ほんやくぶん','honyakubun','譯本'],['保険','ほけん','hoken','保險'],['傷','きず','kizu','刮傷']],['員','免許証と翻訳文をお願いします。','めんきょしょうとほんやくぶんをおねがいします','menkyoshou to honyakubun o onegaishimasu','請出示駕照與譯本。','客','フルカバーの保険でお願いします。','フルカバーのほけんでおねがいします','furukabaa no hoken de onegaishimasu','我要保全險。','員','傷の確認をお願いします。','きずのかくにんをおねがいします','kizu no kakunin o onegaishimasu','請確認車身刮傷。','客','問題ありません。','もんだいありません','mondai arimasen','沒有問題。'],['保','ほ',9],['証','しょう',12],'msg','日本自駕：右駕靠左行'],
+      ['加油站加油與滿油還車','自駕旅遊','満タンお願いします（請加滿）',[['レギュラー','レギュラー','regyuraa','一般汽油'],['満タン','まんタン','mantan','加滿'],['軽油','けいゆ','keiyu','柴油'],['領収書','りょうしゅうしょ','ryoushuusho','收據'],['給油','きゅうゆ','kyuuyu','加油']],['客','レギュラー満タンお願いします。','レギュラーまんタンおねがいします','regyuraa mantan onegaishimasu','普通汽油請加滿。','員','現金ですかカードですか。','げんきんですかカードですか','genkin desu ka kaado desu ka','付現還是刷卡？','客','カードでお願いします。','カードでおねがいします','kaado de onegaishimasu','麻煩刷卡。','員','レシートをお受け取りください。','レシートをおうけとりください','reshiito o ouketori kudasai','請收下收據。'],['油','あぶら',8],['満','まん',12],'sign','赤：レギュラー\n黄：ハイオク / 緑：軽油'],
+      ['高速公路與停車場','自駕旅遊','ETCカード（電子收費）',[['高速道路','こうそくどうろ','kousoku douro','高速公路'],['駐車場','ちゅうしゃじょう','chuushajou','停車場'],['精算機','せいさんき','seisanki','繳費機'],['出庫','しゅっこ','shukko','出場'],['制限','せいげん','seigen','限速']],['客','駐車場はありますか。','ちゅうしゃじょうはありますか','chuushajou wa arimasu ka','有停車場嗎？','店','裏にコインパーキングがあります。','うらにコインパーキングがあります','ura ni koin paakingu ga arimasu','後面有投幣停車場。','客','割引券はありますか。','わりびきけんはありますか','waribikiken wa arimasu ka','有停車折抵券嗎？','店','二時間無料になります。','にじかんむりょうになります','nijikan muryou ni narimasu','可免費停兩小時。'],['場','ば',12],['停','てい',11],'sign','コインパーキング\n最大料金 1日 1,200円'],
+      ['溫泉旅館入住房型介紹','溫泉住宿','貸切風呂（私人湯屋）',[['浴衣','ゆかた','yukata','浴衣'],['大浴場','だいよくじょう','daiyokujou','大眾浴池'],['露天風呂','ろてんぶろ','rotenburo','露天溫泉'],['貸切','かしきり','kashikiri','包場/私人'],['夕食','ゆうしょく','yuushoku','晚餐']],['前','貸切風呂はご予約されますか。','かしきりぶろはごよやくされますか','kashikiriburo wa goyoyaku saremasu ka','要預約私人湯屋嗎？','客','夜の八時でお願いします。','よるのはちじでおねがいします','yoru no hachiji de onegaishimasu','麻煩晚上八點。','前','大浴場は一階です。','だいよくじょうはいっかいです','daiyokujou wa ikkai desu','大眾浴池在一樓。','客','楽しみにしています。','たのしみにしています','tanoshimi ni shite imasu','我很期待。'],['湯','ゆ',12],['浴','よく',10],'sign','温泉マナー：\n入る前に体を洗いましょう'],
+      ['旅館浴衣穿法與用餐禮儀','溫泉住宿','右前（左上右下）',[['会席料理','かいせきりょうり','kaiseki ryouri','會席料理'],['苦手','にがて','nigate','不敢吃'],['布団','ふとん','futon','日式床墊'],['仲居','なかい','nakai','旅館女將服務員'],['着る','きる','kiru','穿']],['客','浴衣の着方はこれでいいですか。','ゆかたのきかたはこれでいいですか','yukata no kikata wa kore de ii desu ka','浴衣這樣穿對嗎？','係','左上・右下でお願いしますね。','ひだりうえ・みぎしたでおねがいしますね','hidariue migishita de onegaishimasu ne','請左上右下疊喔。','客','生ものが少し苦手です。','なまものがすこしにがてです','namamono ga sukoshi nigate desu','我有點不敢吃生食。','係','加熱した料理にしますね。','かねつしたりょうりにしますね','kanetsu shita ryouri ni shimasu ne','幫您換成熟食喔。'],['着','き',12],['和','わ',8],'msg','お食事時間：18:30\nお部屋へお持ちします'],
+      ['郵局寄信與明信片','郵局宅配','航空便と船便',[['郵便局','ゆうびんきょく','yuubinkyoku','郵局'],['切手','きって','kitte','郵票'],['絵葉書','えはがき','ehagaki','明信片'],['航空便','こうくうびん','koukuubin','空運'],['届く','とどく','todoku','寄達']],['客','台湾へ葉書を送りたいです。','たいわんへはがきをおくりたいです','taiwan e hagaki o okuritai desu','我想寄明信片回台灣。','員','百円切手を一枚どうぞ。','ひゃくえんきってをいちまいどうぞ','hyakuen kitte o ichimai douzo','給您一張百圓郵票。','客','どのくらいで届きますか。','どのくらいでとどきますか','dono kurai de todokimasu ka','多久會寄到？','員','一週間ほどです。','いっしゅうかんほどです','isshuukan hodo desu','大約一週。'],['郵','ゆう',11],['局','きょく',7],'sign','国際郵便：\nEMS / 航空便 / 船便'],
+      ['宅配便寄送行李箱','郵局宅配','〜へ送りたいです（想寄到〜）',[['宅急便','たくはいびん','takuhai bin','宅配'],['割れ物','われもの','waremono','易碎品'],['伝票','でんぴょう','denpyou','託運單'],['翌日','よくじつ','yokujitsu','隔天'],['午前中','ごぜんちゅう','gozenchuu','上午']],['客','大阪のホテルへ送りたいです。','おおさかのホテルへおくりたいです','oosaka no hoteru e okuritai desu','我想寄到大阪的飯店。','前','明日午前中に届きます。','あしたごぜんちゅうにとどきます','ashita gozenchuu ni todokimasu','明天上午會送達。','客','中に割れ物があります。','なかにわれものがあります','naka ni waremono ga arimasu','裡面有易碎品。','前','シールを貼っておきますね。','シールをはっておきますね','shiiru o hatte okimasu ne','會幫您貼上易碎標籤。'],['送','おく',9],['届','とど',8],'sign','空港宅急便：2日前まで'],
+      ['醫院診所掛號與症狀','醫療健康','いつから痛いですか',[['受付','うけつけ','uketsuke','掛號處'],['保険証','ほけんしょう','hokenshou','健保卡'],['症状','しょうじょう','shoujou','症狀'],['熱','ねつ','netsu','發燒'],['吐き気','はきけ','hakike','想吐']],['医','いつから痛いですか。','いつからいたいですか','itsu kara itai desu ka','從何時開始痛的？','患','昨日の夜からです。','きのうのよるからです','kinou no yoru kara desu','昨晚開始的。','医','熱はありますか。','ねつはありますか','netsu wa arimasu ka','有發燒嗎？','患','三十八度あります。','さんじゅうはちどあります','sanjuuhachido arimasu','發燒 38 度。'],['医','い',7],['院','いん',10],'sign','診療受付：9:00〜12:00\nパスポートをお持ちください'],
+      ['藥局詢問腸胃藥與貼布','醫療健康','眠くなりますか（會想睡嗎）',[['胃薬','いぐすり','igusuri','胃藥'],['湿布','しっぷ','shippu','貼布'],['処方箋','しょほうせん','shohousen','處方箋'],['眠くなる','ねむくなる','nemukunaru','會想睡'],['一日三回','いちにちさんかい','ichinichi sankai','一天三次']],['客','胃が痛くて、胃薬はありますか。','いがいたくて、いぐすりはありますか','iga itakute, igusuri wa arimasu ka','我胃痛，有胃藥嗎？','藥','こちらがおすすめです。','こちらがおすすめです','kochira ga osusume desu','推薦這一款。','客','眠くなりますか。','ねむくなりますか','nemukunaru desu ka','會讓人想睡嗎？','藥','眠くならない成分です。','ねむくならないせいぶんです','nemuku naranai seibun desu','不含嗜睡成分。'],['眠','ねむ',10],['飲','の',12],'msg','お薬手帳：\n1日3回 食後服用'],
+      ['天氣預報與災害警報','天氣警報','〜ので（因為〜所以）',[['台風','たいふう','taifuu','颱風'],['地震','じしん','jishin','地震'],['中止','ちゅうし','chuushi','停辦'],['警報','けいほう','keihou','警報'],['室内','しつない','shitsunai','室內']],['A','午後は強い雨の予報です。','ごごはつよいあめのよほうです','gogo wa tsuyoi ame no yohou desu','下午預報有大雨。','B','じゃあ室内にしましょう。','じゃあしつないにしましょう','jaa shitsunai ni shimashou','那我們改去室內吧。','A','電車は止まっていませんか。','でんしゃはとまっていませんか','densha wa tomatte imasen ka','電車有停駛嗎？','B','今のところ大丈夫です。','いまのところだいじょうぶです','ima no tokoro daijoubu desu','目前都還正常。'],['晴','は',12],['風','かぜ',9],'sign','気象情報：午後 大雨警報'],
+      ['家電量販詢問規格保固','深度購物','海外でも使えますか',[['電圧','でんあつ','denatsu','電壓'],['保証書','ほしょうしょ','hoshousho','保證書'],['充電器','じゅうでんき','juudenki','充電器'],['在庫','ざいこ','zaiko','庫存'],['説明書','せつめいしょ','setsumeisho','說明書']],['客','これは台湾の電圧でも使えますか。','これはたいわんのでんあつでもつかえますか','kore wa taiwan no denatsu de mo tsukaemasu ka','這台灣電壓能用嗎？','店','100から240V対応です。','ひゃくからにひゃくよんじゅうボルトたいおうです','hyaku kara nihyaku yonjuu boruto taiou desu','支援國際電壓。','客','海外保証はありますか。','かいがいほしょうはありますか','kaigai hoshou wa arimasu ka','有海外保固嗎？','店','日本国内のみです。','にほんこくないのみです','nihon kokunai nomi desu','僅限日本國內。'],['機','き',16],['器','き',15],'sign','海外対応モデル\n100V〜240V'],
+      ['超市食材與賞味期限','超市生活','〜割引（打折）',[['賞味期限','しょうみきげん','shoumi kigen','賞味期限'],['保冷剤','ほれいざい','horeizai','保冷劑'],['試食','ししょく','shishoku','試吃'],['国産','こくさん','kokusan','國產'],['タイムセール','タイムセール','taimuseeru','限時特賣']],['客','これ、試食できますか。','これ、ししょくできますか','kore, shishoku dekimasu ka','可以試吃嗎？','店','はいどうぞ！今半額です。','はいどうぞ、いまはんがくです','hai douzo! ima hangaku desu','請用！現在半價。','客','保冷剤もらえますか。','ほれいざいもらえますか','horeizai moraemasu ka','可以給我保冷劑嗎？','店','二時間分おつけします。','にじかんぶんおつけします','nijikanbun otsuke shimasu','幫您附兩小時份。'],['半','はん',5],['買','か',12],'sign','本日中にお召し上がりください\n全品 20% OFF'],
+      ['觀光案內所與一日券','觀光資訊','一日乗車券（一日券）',[['案内所','あんないじょ','annaijo','服務處'],['一日券','いちにちけん','ichinichiken','一日券'],['地図','ちず','chizu','地圖'],['見どころ','みどころ','midokoro','看點'],['パンフレット','パンフレット','panfuretto','摺頁']],['旅','日本語以外の地図はありますか。','にほんごいがいのちずはありますか','nihongo igai no chizu wa arimasu ka','有非日文的地圖嗎？','係','中国語の地図をどうぞ。','ちゅうごくごのちずをどうぞ','chuugokugo no chizu o douzo','給您中文地圖。','旅','一日券はお得ですか。','いちにちけんはおとくですか','ichinichiken wa otoku desu ka','買一日券划算嗎？','係','三回以上乗るならお得です。','さんかいいじょうのるならおとくです','sankai ijou noru nara otoku desu','搭三次以上就划算。'],['図','ず',7],['地','ち',6],'sign','観光案内所（Tourist Info）\n地下鉄一日券 600円'],
+      ['博物館與美術館規定','觀光文化','フラッシュ禁止',[['入場料','にゅうじょうりょう','nyuujouryou','門票'],['音声ガイド','おんせいガイド','onsei gaido','語音導覽'],['展示','てんじ','tenji','展覽'],['静かに','しずかに','shizuka ni','保持安靜'],['閉館','へいかん','heikan','閉館']],['客','大人二枚お願いします。','おとなにまいおねがいします','otona nimai onegaishimasu','麻煩兩張全票。','係','中国語の音声ガイドもあります。','ちゅうごくごのおんせいガイドもあります','chuugokugo no onsei gaido mo arimasu','也有中文語音導覽。','客','閉館は何時ですか。','へいかんはなんじですか','heikan wa nanji desu ka','幾點閉館呢？','係','五時です。','ごじです','goji desu','五點。'],['静','しず',14],['館','かん',16],'sign','館内は静かにご覧下さい\n閉館 17:00'],
+      ['咖啡廳內用與客製飲品','咖啡甜點','どちらにしますか',[['店内','てんない','tennai','內用'],['持ち帰り','もちかえり','mochikaeri','外帶'],['ホット','ホット','hotto','熱飲'],['アイス','アイス','aisu','冰飲'],['豆乳','とうにゅう','tounyuu','豆奶']],['店','店内でお召し上がりですか。','てんないでおめしあがりですか','tennai de omeshiagari desu ka','要內用嗎？','客','はい、店内でお願いします。','はい、てんないでおねがいします','hai, tennai de onegaishimasu','好的，內用。','客','豆乳ラテに変更できますか。','とうにゅうラテにへんこうできますか','tounyuu rate ni henkou dekimasu ka','可以換成豆奶拿鐵嗎？','店','プラス50円でできます。','プラス50えんでできます','purasu 50en de dekimasu','加 50 日圓可以喔。'],['茶','ちゃ',9],['持','も',9],'menu','店内 10% / 持ち帰り 8%\n豆乳変更 +50円'],
+      ['理髮店與美容預約','生活體驗','短く切ってください',[['予約','よやく','yoyaku','預約'],['カット','カット','katto','剪髮'],['シャンプー','シャンプー','shanpuu','洗頭'],['前髪','まえがみ','maegami','瀏海'],['お任せ','おまかせ','omakase','交給您決定']],['客','三センチくらい切ってください。','さんセンチくらいきってください','sansenchi kurai kitte kudasai','請剪短三公分左右。','師','前髪はどうしますか。','まえがみはどうしますか','maegami wa dou shimasu ka','瀏海要怎麼處理？','客','目の上くらいでお願いします。','めのうえくらいでおねがいします','me no ue kurai de onegaishimasu','大概在眼睛上方。','師','かしこまりました。','かしこまりました','kashikomarimashita','好的沒問題。'],['髪','かみ',14],['長','なが',8],'menu','カット：4,500円\nシャンプー付き'],
+      ['自助洗衣與投幣置物櫃','生活設施','コインロッカー（置物櫃）',[['両替機','りょうがえき','ryougaeki','換鈔機'],['洗濯機','せんたくき','sentakuki','洗衣機'],['乾燥機','かんそうき','kansouki','烘乾機'],['空き','あき','aki','空位'],['鍵','かぎ','kagi','鑰匙']],['旅','コインロッカーはどこですか。','コインロッカーはどこですか','koin rokkaa wa doko desu ka','投幣置物櫃在哪？','員','改札を出た右です。','かいさつをでたみぎです','kaisatsu o deta migi desu','出閘門右邊。','旅','百円玉に両替したいです。','ひゃくえんだまにりょうがえしたいです','hyakuendama ni ryougae shitai desu','我想換百圓硬幣。','員','横の両替機を使ってください。','よこのりょうがえきをつかってください','yoko no ryougaeki o tsukatte kudasai','請用旁邊的換鈔機。'],['洗','あら',9],['乾','かわ',11],'sign','コインロッカー\n小 400円 / 大 700円'],
+      ['住宿設備問題回報','飯店應變','お湯が出ません（沒熱水）',[['お湯','おゆ','oyu','熱水'],['エアコン','エアコン','eakon','冷氣'],['タオル','タオル','taoru','毛巾'],['交換','こうかん','koukan','更換'],['修理','しゅうり','shuuri','維修']],['客','お湯が出ません。','おゆがでません','oyu ga demasen','房間沒有熱水。','前','申し訳ございません、すぐ確認します。','もうしわけございません、すぐかくにんします','moushiwake gozaimasen, sugu kakunin shimasu','非常抱歉，馬上確認。','客','エアコンも効きません。','エアコンもききません','eakon mo kikimasen','冷氣也不太涼。','前','お部屋を変更いたします。','おへやをへんこういたします','oheya o henkou itashimasu','幫您換一間房。'],['困','こま',7],['換','かん',12],'msg','タオルの追加：内線 9 番\n清掃不要はドアの札へ'],
+      ['動詞て形：連續動作','文法核心','〜て、〜ます',[['待つ','まつ','matsu','等'],['買う','かう','kau','買'],['撮る','とる','toru','拍'],['座る','すわる','suwaru','坐']],['A','まず切符を買って、電車に乗ります。','まずきっぷをかって、でんしゃにのります','mazu kippu o katte, densha ni norimasu','先買票再搭電車。','B','それからどうしますか。','それからどうしますか','sorekara dou shimasu ka','然後呢？','A','写真を撮って、ご飯を食べます。','しゃしんをとって、ごはんをたべます','shashin o totte, gohan o tabemasu','拍完照去吃飯。','B','最高のコースですね！','さいこうのコースですね','saikou no koosu desu ne','最棒的路線！'],['書','か',10],['聞','き',14],'msg','動詞て形接続：\n〜て、〜て、〜ます'],
+      ['動詞ない形：禮貌提醒','文法核心','〜ないでください',[['走る','はしる','hashiru','跑'],['触る','さわる','sawaru','觸摸'],['開ける','あける','akeru','打開'],['忘れる','わすれる','wasureru','忘記']],['員','ここで走らないでください。','ここではしらないでください','koko de hashiranaide kudasai','請勿在此奔跑。','客','すみません、気をつけます。','すみません、きをつけます','sumimasen, ki o tsukemasu','不好意思，會注意。','員','展示品に触らないでください。','てんじひんにさわらないでください','tenjihin ni sawaranaide kudasai','請勿觸摸展品。','客','分かりました。','わかりました','wakarimashita','明白了。'],['開','あ',12],['触','さわ',13],'sign','展示品には\n触らないでください'],
+      ['動詞た形：經驗分享','文法核心','〜たことがあります',[['登る','のぼる','noboru','攀登'],['見る','みる','miru','看'],['食べる','たべる','taberu','吃'],['乗る','のる','noru','搭']],['友','富士山に登ったことがありますか。','ふじさんにのぼったことがありますか','fujisan ni nobotta koto ga arimasu ka','爬過富士山嗎？','私','いいえ、見たことはあります。','いいえ、みたことはあります','iie, mita koto wa arimasu','沒，但我看過。','友','新幹線に乗ったことは？','しんかんせんにのったことは','shinkansen ni notta koto wa','搭過新幹線嗎？','私','はい、何度かあります！','はい、なんどかあります','hai, nandoka arimasu','有，搭過幾次！'],['山','やま',3],['見','み',7],'msg','経験の質問：\n〇〇したことがありますか？'],
+      ['日常副詞與語感升級','語感升級','まず・それから・やっぱり',[['まず','まず','mazu','首先'],['それから','それから','sorekara','然後'],['ちょっと','ちょっと','chotto','有點/一下'],['やっぱり','やっぱり','yappari','果然還是'],['すごく','すごく','sugoku','超級']],['A','まず荷物置いて、それから食べよう。','まずにもつおいて、それからたべよう','mazu nimotsu oite, sorekara tabeyou','先放行李再去吃吧。','B','やっぱりラーメンがいいな！','やっぱりラーメンがいいな','yappari raamen ga ii na','果然還是想吃拉麵！','A','ちょっとお腹すいたね。','ちょっとおなかすいたね','chotto onaka suita ne','有點餓了呢。','B','急いで行こう！','いそいでいこう','isoide ikou','快走吧！'],['先','さき',6],['後','あと',9],'msg','自然な会話は\n副詞でリズムが作れる！'],
+      ['確認明細與帳單核對','消費進階','〜が違います（〜不對）',[['間違い','まちがい','machigai','錯誤'],['計算','けいさん','keisan','計算'],['二重','にじゅう','nijuu','重複'],['返金','へんきん','henkin','退款'],['確認','かくにん','kakunin','確認']],['客','すみません、ここが違います。','すみません、ここがちがいます','sumimasen, koko ga chigaimasu','不好意思這裡不太對。','店','失礼しました、確認します。','しつれいしました、かくにんします','shitsurei shimashita, kakunin shimasu','失禮了，馬上確認。','店','二重に計算していました。','にじゅうにけいさんしていました','nijuu ni keisan shite imashita','剛剛重複計算了。','客','ありがとうございます。','ありがとうございます','arigatou gozaimasu','謝謝您。'],['違','ちが',13],['正','ただ',5],'receipt','※ 訂正後レシート\n差額返金済み'],
+      ['超商進階服務（影印/ATM）','在地生活','〜したいんですが',[['印刷','いんさつ','insatsu','列印'],['引き出す','ひきだす','hikidasu','提款'],['手数料','てすうりょう','tesuuryou','手續費'],['発券','はっけん','hakken','領票'],['コピー機','コピーき','kopiiki','影印機']],['客','チケットを発券したいんですが。','チケットをはっけんしたいんですが','chiketto o hakken shitain desu ga','我想領取票券。','店','こちらの機械に番号を入れてください。','こちらのきかいにばんごうをいれてください','kochira no kikai ni bangou o irete kudasai','請在這台機器輸入號碼。','客','ATMで引き出せますか。','エーティーエムでひきだせますか','eetiiemu de hikidasemasu ka','ATM 可以提款嗎？','店','海外カードも使えますよ。','かいがいカードもつかえますよ','kaigai kaado mo tsukaemasu yo','海外卡片也可以用喔。'],['印','いん',6],['刷','さつ',8],'sign','マルチコピー機：\nチケット発券 / 写真印刷'],
+      ['第2個月總複習：自由行串聯','週複習','綜合複習 Day 31–58',[['準備','じゅんび','junbi','準備'],['予定','よてい','yotei','行程'],['無事','ぶじ','buji','平安'],['順調','じゅんちょう','junchou','順利'],['楽しみ','たのしみ','tanoshimi','期待']],['A','旅の準備は順調ですか。','たびのじゅんびはじゅんちょうですか','tabi no junbi wa junchou desu ka','旅行準備順利嗎？','B','はい、予約も全部終わりました。','はい、よやくもぜんぶおわりました','hai, yoyaku mo zenbu owarimashita','嗯，預約都完成了。','A','気をつけて楽しんでね。','きをつけてたのしんでね','ki o tsukete tanoshinde ne','路上小心玩得開心。','B','ありがとう、行ってきます！','ありがとう、いってきます','arigatou, itte kimasu','謝謝，我出發了！'],['進','すす',11],['歩','ある',8],'msg','【Day 59 複習】\n明天就達成 60 小時里程碑！'],
+      ['Day 60 自由行實戰驗收','月總驗收','獨立完成 N5進階→N4入門',[['自由自在','じゆうじざい','jiyuujizai','自由自在'],['成長','せいちょう','seichou','成長'],['継続','けいぞく','keizoku','持續'],['素晴らしい','すばらしい','subarashii','太棒了'],['挑戦','ちょうせん','chousen','挑戰']],['自','六十日間達成しました！','ろくじゅうにちかんたっせいしました','rokujuunichikan tassei shimashita','達成 60 天了！','友','本当に継続力が高いですね。','ほんとうにけいぞくりょくがたかいですね','hontou ni keizokuryoku ga takai desu ne','堅持力真高。','自','耳が慣れてきました。','みみがなれてきました','mimi ga narete kimashita','耳朵越來越習慣日文了。','自','ラスト一ヶ月も頑張ります！','ラストいっかげつもがんばります','rasuto ikkagetsu mo ganbarimasu','最後一個月加油！'],['成','せい',6],['達','たつ',12],'msg','🎉 恭喜完成第 2 個月（Day 60）！'],
+
+      // === 第 3 個月：自然交流與深度日常（Day 61–90） ===
+      ['表達喜好與真心推薦','自然會話','〜のが好きです（喜歡做〜）',[['散歩','さんぽ','sanpo','散步'],['映画','えいが','eiga','電影'],['料理','りょうり','ryouri','料理'],['最近','さいきん','saikin','最近'],['特に','とくに','toku ni','特別']],['A','休日は何をしていますか。','きゅうじつはなにをしていますか','kyuujitsu wa nani o shite imasu ka','放假都在做什麼？','B','カフェを巡るのが好きです。','カフェをめぐるのがすきです','kafe o meguru no ga suki desu','喜歡巡禮咖啡廳。','A','おすすめの店はありますか。','おすすめのみせはありますか','osusume no mise wa arimasu ka','有推薦的店嗎？','B','抹茶のお店が特にいいです。','まっちゃのおみせがとくにいいです','maccha no omise ga toku ni ii desu','抹茶店特別棒。'],['映','えい',9],['画','が',8],'msg','最近ハマっていること：\n毎朝コーヒーを淹れること'],
+      ['聊聊旅遊經驗與感想','自然會話','〜てよかったです（真好）',[['思い出','おもいで','omoide','回憶'],['景色','けしき','keshiki','風景'],['感動','かんどう','kandou','感動'],['最高','さいこう','saikou','最棒'],['季節','きせつ','kisetsu','季節']],['友','京都はどうでしたか。','きょうとはどうでしたか','kyoto wa dou deshita ka','京都怎麼樣？','私','紅葉が本当に綺麗でした。','こうようがほんとうにきれいでした','kouyou ga hontou ni kirei deshita','楓葉真的好美。','私','行ってよかったです。','いってよかったです','itte yokatta desu','能去真是太好了。','友','次は春に行ってみたいね。','つぎははるにいってみたいね','tsugi wa haru ni itte mitai ne','下次想春天去看看。'],['景','けい',12],['感','かん',13],'msg','一番好きな季節は秋です。'],
+      ['家庭與工作輕鬆閒聊','日常閒聊','〜しています（現在進行）',[['仕事','しごと','shigoto','工作'],['家族','かぞく','kazoku','家人'],['忙しい','いそがしい','isogashii','忙碌'],['休日','きゅうじつ','kyuujitsu','假日'],['元気','げんき','genki','有精神']],['A','お仕事は忙しいですか。','おしごとはいそがしいですか','oshigoto wa isogashii desu ka','工作會忙嗎？','B','今週は少し忙しいです。','こんしゅうはすこしいそがしいです','konshuu wa sukoshi isogashii desu','這週有點忙。','A','ご家族もお元気ですか。','ごかぞくもおげんきですか','gokazoku mo ogenki desu ka','家人也都健康嗎？','B','おかげさまで元気です。','おかげさまでげんきです','okagesama de genki desu','託你的福都很好。'],['家','いえ',10],['族','ぞく',11],'msg','雑談：\n天気・仕事・休日の過ごし方'],
+      ['邀約與禮貌婉拒','人際溝通','ちょっと難しくて…（有點困難）',[['一緒','いっしょ','issho','一起'],['残念','ざんねん','zannen','可惜'],['また今度','またこんど','mata kondo','下次吧'],['無理','むり','muri','勉強'],['都合','つごう','tsugou','方便']],['友','今夜ご飯に行かない？','こんやごはんにいかない','konya gohan ni ikanai?','今晚去吃飯嗎？','私','今日はちょっと難しくて…','きょうはちょっとむずかしくて','kyou wa chotto muzukashikute','今天有點不方便…','私','また今度誘ってください。','またこんどさそってください','mata kondo sasotte kudasai','下次再約我喔。','友','了解、無理しないでね。','りょうかい、むりしないでね','ryoukai, muri shinaide ne','了解，別勉強喔。'],['断','ことわ',11],['難','むずか',18],'msg','優しい断り方：\n「せっかくですが、ちょっと…」'],
+      ['比較方案與提出意見','表達邏輯','〜と思います（我覺得）',[['比べる','くらべる','kuraberu','比較'],['軽い','かるい','karui','輕的'],['便利','べんり','benri','方便'],['意見','いけん','iken','意見'],['賛成','さんせい','sansei','贊成']],['A','AとBとどちらがいいですか。','AとBとどちらがいいですか','A to B to dochira ga ii desu ka','A 跟 B 哪個好？','B','Bの方が便利だと思います。','Bのほうがべんりだとおもいます','B no hou ga benri da to omoimasu','我覺得 B 比較方便。','A','どうしてですか。','どうしてですか','doushite desu ka','為什麼呢？','B','駅から近いからです。','えきからちかいからです','eki kara chikai kara desu','因為離車站近。'],['思','おも',9],['比','くら',4],'menu','比較：価格 / 重さ / 保証'],
+      ['確認日期與變更約定','溝通協調','〜に変更できますか',[['待ち合わせ','まちあわせ','machiawase','碰面'],['予定','よてい','yotei','預定'],['遅れる','おくれる','okureru','遲到'],['確認','かくにん','kakunin','確認'],['了承','りょうしょう','ryoushou','諒解']],['A','明日の十時で大丈夫ですか。','あしたのじゅうじでだいじょうぶですか','ashita no juuji de daijoubu desu ka','明天十點可以嗎？','B','すみません、十一時に変更できますか。','すみません、じゅういちじにへんこうできますか','sumimasen, juuichiji ni henkou dekimasu ka','不好意思能改十一點嗎？','A','大丈夫です、変更しますね。','だいじょうぶです、へんこうしますね','daijoubu desu, henkou shimasu ne','可以喔，幫你改時間。','B','ご配慮ありがとうございます。','ごはいりょありがとうございます','gohairyo arigatou gozaimasu','謝謝你的體貼。'],['待','ま',9],['決','き',7],'msg','確認：明日 11:00 駅東口'],
+      ['網購客服與退換貨','應變進階','届いた商品が違います',[['注文','ちゅうもん','chuumon','訂單'],['不備','ふび','fubi','缺漏瑕疵'],['返品','へんぴん','henpin','退貨'],['交換','こうかん','koukan','換貨'],['対応','たいおう','taiou','處理']],['客','注文と違う商品が届きました。','ちゅうもんとちがうしょうひんがとどきました','chuumon to chigau shouhin ga todokimashita','收到的東西與訂單不符。','員','申し訳ございません、すぐ交換します。','もうしわけございません、すぐこうかんします','moushiwake gozaimasen, sugu koukan shimasu','很抱歉馬上換貨。','客','返送の送料はどうなりますか。','へんそうのそうりょうはどうなりますか','hensou no souryou wa dou narimasu ka','寄回運費怎麼算？','員','弊社が負担いたします。','へいしゃがふたんいたします','heisha ga futan itashimasu','由本公司負擔。'],['注','ちゅう',8],['返','かえ',7],'msg','お問い合わせ：\n注文番号をご記入ください'],
+      ['鄰居與社區日常寒暄','日本生活','引っ越してきました',[['引っ越し','ひっこし','hikkoshi','搬家'],['ご近所','ごきんじょ','gokinjo','鄰居'],['お邪魔','おじゃま','ojama','打擾'],['お元気','おげんき','ogenki','健康'],['丁寧','ていねい','teinei','禮貌']],['私','隣に引っ越してきました。','となりにひっこしてきました','tonari ni hikkoshi shite kimashita','我搬到隔壁來了。','隣','これからよろしくお願いしますね。','これからよろしくおねがいしますね','korekara yoroshiku onegaishimasu ne','今後請多關照。','私','つまらないものですがどうぞ。','つまらないものですがどうぞ','tsumaranai mono desu ga douzo','一點小心意請收下。','隣','あら、ありがとう！','あら、ありがとう','ara, arigatou','哎呀謝謝你！'],['隣','となり',16],['住','す',7],'msg','ご近所挨拶の基本フレーズ'],
+      ['垃圾分類與回收規則','日本生活','燃えるゴミ・資源ゴミ',[['燃える','もえる','moeru','可燃'],['燃えない','もえない','moenai','不可燃'],['分別','ぶんべつ','bunbetsu','分類'],['回収日','かいしゅうび','kaishuubi','回收日'],['ラベル','ラベル','raberu','標籤']],['私','ペットボトルは何曜日ですか。','ペットボトルはなにようびですか','petto botoru wa naniyoubi desu ka','寶特瓶星期幾收？','隣','木曜日ですよ。','もくようびですよ','mokuyoubi desu yo','星期四喔。','私','ラベルを剥がしますね。','ラベルをはがしますね','raberu o hagashimasu ne','我會撕下標籤。','隣','そうです、助かります。','そうです、たすかります','sou desu, tasukarimasu','沒錯，很貼心呢。'],['分','わ',4],['捨','す',11],'sign','月・木：燃えるゴミ\n水：資源ゴミ'],
+      ['銀行提款與匯款基礎','日本生活','口座に振り込む（匯款）',[['銀行','ぎんこう','ginkou','銀行'],['口座','こうざ','kouza','帳戶'],['暗証番号','あんしょうばんごう','anshou bangou','密碼'],['振り込み','ふりこみ','furikomi','匯款'],['残高照会','ざんだかしょうかい','zandaka shoukai','查詢餘額']],['客','振り込みをしたいです。','ふりこみをしたいです','furikomi o shitai desu','我想辦理匯款。','員','こちらの伝票をご記入ください。','こちらのでんぴょうをごきにゅうください','kochira no denpyou o gokinyuu kudasai','請填寫這張單據。','客','手数料はいくらですか。','てすうりょうはいくらですか','tesuuryou wa ikura desu ka','手續費多少錢？','員','五百円かかります。','ごひゃくえんかかります','gohyakuen kakarimasu','需要五百日圓。'],['銀','ぎん',14],['行','こう',6],'sign','ATM ご利用時間\n平日 8:00〜21:00'],
+      ['拜訪親友與伴手禮禮儀','文化禮儀','お邪魔します（打擾了）',[['お土産','おみやげ','omiyage','伴手禮'],['お邪魔します','おじゃまします','ojama shimasu','打擾了'],['お口に合う','おくちにあう','okuchi ni au','合胃口'],['お気遣い','おきづかい','okizukai','費心'],['どうぞ','どうぞ','douzo','請']],['客','お邪魔します。','おじゃまします','ojama shimasu','打擾了。','主','よくいらっしゃいました。','よくいらっしゃいました','yoku irasshaimashita','歡迎光臨。','客','台湾のお茶です、どうぞ。','たいわんのおちゃです、どうぞ','taiwan no ocha desu, douzo','這是台灣茶，請收下。','主','お気遣いありがとう！','おきづかいありがとう','okizukai arigatou','謝謝你費心了！'],['礼','れい',5],['客','きゃく',9],'msg','お邪魔します / お邪魔しました'],
+      ['職場自我介紹與換名片','職場交流','頂戴いたします（雙手接名片）',[['名刺','めいし','meishi','名片'],['担当','たんとう','tantou','負責'],['所属','しょぞく','shozoku','所屬'],['頂戴','ちょうだい','choudai','領受'],['お世話','おせわ','osewa','關照']],['A','初めまして、営業担当です。','はじめまして、えいぎょうたんとうです','hajimemashite, eigyou tantou desu','初次見面，我是業務負責。','B','名刺を頂戴いたします。','めいしをちょうだいいたします','meishi o choudai itashimasu','雙手敬接您的名片。','A','今後ともよろしくお願いします。','こんごともよろしくおねがいします','kongotomo yoroshiku onegaishimasu','今後也請多指教。','B','こちらこそお願いします。','こちらこそおねがいします','kochira koso onegaishimasu','彼此彼此請多指教。'],['敬','けい',12],['名','めい',6],'msg','名刺は両手で受け取り、\n目線の高さで確認する。'],
+      ['電話留言與轉達事項','溝通進階','〜と伝えてください',[['伝言','でんごん','dengon','留言'],['折り返す','おりかえす','orikaesu','回電'],['外出中','がいしゅつちゅう','gaishutsuchuu','外出中'],['恐れ入りますが','おそれいりますが','osoreirimasu ga','不好意思'],['もしもし','もしもし','moshimoshi','喂']],['客','田中様はいらっしゃいますか。','たなかさまはいらっしゃいますか','tanaka sama wa irasshaimasu ka','請問田中先生在嗎？','係','ただいま外出中です。','ただいまがいしゅつちゅうです','tadaima gaishutsuchuu desu','他目前外出中。','客','折り返しお電話いただけると伝えてください。','おりかえしおでんわいただけるとつたえてください','orikaeshi odenwa itadakeru to tsutaete kudasai','請轉告他方便時回電。','係','承知いたしました。','しょうちいたしました','shouchi itashimashita','好的沒問題。'],['電','でん',13],['伝','でん',6],'msg','メモ：\n折り返し電話のご依頼あり'],
+      ['看懂簡易新聞與公告','閱讀進階','〜により（由於〜）',[['公告','こうこく','koukoku','公告'],['点検','てんけん','tenken','檢修'],['運休','うんきゅう','unkyuu','停駛'],['お知らせ','おしらせ','oshirase','通知'],['臨時','りんじ','rinji','臨時']],['A','明日は点検のため臨時休業だって。','あしたはてんけんのためりんじきゅうぎょうだって','ashita wa tenken no tame rinji kyuugyou datte','明天因檢修臨時公休耶。','B','教えてくれてありがとう。','おしえてくれてありがとう','oshiete kurete arigatou','謝謝你告訴我。','A','別の日に行きましょう。','べつのひにいきましょう','betsu no hi ni ikimashou','改天再去吧。','B','そうしましょう！','そうしましょう','sou shimashimou','好就這麼決定！'],['告','こく',7],['知','し',8],'sign','【お知らせ】\n設備点検により臨時休業します'],
+      ['和服手作與採果體驗','深度體驗','〜してみたいです',[['体験','たいけん','taiken','體驗'],['陶芸','とうげい','tougei','陶藝'],['いちご狩り','いちごがり','ichigogari','採草莓'],['職人','しょくにん','shokunin','職人工匠'],['予約','よやく','yoyaku','預約']],['旅','陶芸を体験してみたいです。','とうげいをたいけんしてみたいです','tougei o taiken shite mitai desu','我想體驗陶藝。','師','初めてですか。','はじめてですか','hajimete desu ka','是第一次嗎？','旅','はい、よろしくお願いします。','はい、よろしくおねがいします','hai, yoroshiku onegaishimasu','對，請多指教。','師','ゆっくり楽しんでくださいね。','ゆっくりたのしんでくださいね','yukkuri tanoshinde kudasai ne','請慢慢享受喔。'],['作','つく',7],['匠','たくみ',6],'sign','陶芸体験コース 90分\n作品は約1ヶ月後発送'],
+      ['地方特色飲食對話','深度美食','〜が有名です（以〜聞名）',[['名物','めいぶつ','meibutsu','特產名物'],['味噌','みそ','miso','味噌'],['たこ焼き','たこやき','takoyaki','章魚燒'],['季節限定','きせつげんてい','kisetsu gentei','季節限定'],['絶品','ぜっぴん','zeppin','極品']],['旅','この街の名物は何ですか。','このまちのめいぶつはなんですか','kono machi no meibutsu wa nan desu ka','這城市的名物是什麼？','店','味噌カツが有名ですよ。','みそカツがゆうめいですよ','miso katsu ga yuumei desu yo','味噌豬排很有名喔。','旅','季節限定メニューもありますか。','きせつげんていメニューもありますか','kisetsu gentei menyuu mo arimasu ka','也有季節限定菜單嗎？','店','はい、ぜひお試しください。','はい、ぜひおためしください','hai, zehi otameshi kudasai','有的，請務必試試。'],['食','しょく',9],['名','めい',6],'menu','ご当地名物：\n味噌カツ / 季節限定'],
+      ['緊急求助：警察與迷路','緊急應變','道に迷いました（我迷路了）',[['警察','けいさつ','keisatsu','警察'],['迷子','まいご','maigo','迷路'],['救急車','きゅうきゅうしゃ','kyuukyuusha','救護車'],['助けて','たすけて','tasukete','救命/幫忙'],['交番','こうばん','kouban','派出所']],['旅','すみません、道に迷いました。','すみません、みちにまよいました','sumimasen, michi ni mayoimashita','不好意思我迷路了。','警','どちらへ行きたいですか。','どちらへいきたいですか','dochira e ikitai desu ka','想去哪裡呢？','旅','東京駅に戻りたいです。','とうきょうえきにもどりたいです','tokyo eki ni modoritai desu','想回東京車站。','警','地図で説明しますね。','ちずでせつめいしますね','chizu de setsumei shimasu ne','我用地圖為您說明。'],['助','たす',7],['警','けい',19],'sign','交番（Koban）\n110 警察 / 119 救急'],
+      ['身體不適與緊急就醫','緊急應變','気分が悪いです（很不舒服）',[['気分','きぶん','kibun','身體狀況'],['めまい','めまい','memai','頭暈'],['冷汗','ひやあせ','hiyaase','冷汗'],['座る','すわる','suwaru','坐下'],['病院','びょういん','byouin','醫院']],['旅','気分が悪いです。','きぶんがわるいです','kibun ga warui desu','我身體很不舒服。','係','ここに座ってください。','ここにすわってください','koko ni suwatte kudasai','請先坐在這裡。','旅','救急車を呼んでいただけますか。','きゅうきゅうしゃをよんでいただけますか','kyuukyuusha o yonde itadakemasu ka','可以幫我叫救護車嗎？','係','はい、すぐ呼びます！','はい、すぐよびます','hai, sugu yobimasu','好，馬上叫！'],['病','びょう',10],['休','やす',6],'msg','緊急時：救急車 119'],
+      ['撰寫感謝訊息與評價','寫作輸出','おかげで（託〜的福）',[['感謝','かんしゃ','kansha','感謝'],['おかげで','おかげで','okagede','託〜的福'],['口コミ','くちこみ','kuchikomi','評價'],['素敵','すてき','suteki','美好'],['お元気で','おげんきで','ogenki de','保重']],['私','素敵な時間をありがとうございました。','すてきなじかんをありがとうございました','sutekina jikan o arigatou gozaimashita','謝謝美好的時光。','私','おかげで最高の旅になりました。','おかげでさいこうのたびになりました','okagede saikou no tabi ni narimashita','託您的福成為最棒的旅行。','私','お元気で！','おげんきで','ogenki de','請保重！','私','またお会いしましょう。','またおあいしましょう','mata oai shimashou','下次再見吧。'],['感','かん',13],['謝','しゃ',17],'msg','口コミ例：\nスタッフがとても親切で快適でした！'],
+      ['聽懂日本人口語縮約','聽力升級','〜てる・〜ちゃう・〜じゃなく',[['食べてる','たべてる','tabeteru','正在吃'],['行っちゃう','いっちゃう','icchau','先走了/去了'],['めっちゃ','めっちゃ','meccha','超級'],['やばい','やばい','yabai','太厲害/糟糕'],['ちょっと','ちょっと','chotto','一下']],['友','今何してるの？','いまなにしてるの','ima nani shiteru no?','現在在做什麼？','私','ご飯食べてるよ。','ごはんたべてるよ','gohan tabeteru yo','在吃飯喔。','友','もう行っちゃうの？','もういっちゃうの','mou icchau no?','已經要走了嗎？','私','すぐ戻るから待ってて！','すぐもどるからまってて','sugu modoru kara mattete','馬上回來等我喔！'],['語','ご',14],['聴','き',17],'msg','短縮：〜ている → 〜てる'],
+      ['推薦台灣美食與文化','文化交流','〜が有名です',[['小籠包','しょうろんぽう','shouronpou','小籠包'],['夜市','よいち','yoichi','夜市'],['タピオカ','タピオカ','tapioka','珍奶'],['ぜひ','ぜひ','zehi','務必'],['紹介','しょうかい','shoukai','介紹']],['日','台湾で何がおすすめですか。','たいわんでなにがおすすめですか','taiwan de nani ga osusume desu ka','台灣推薦什麼呢？','私','小籠包と夜市がおすすめです。','しょうろんぽうとよいちがおすすめです','shouronpou to yoichi ga osusume desu','推薦小籠包和夜市。','日','ぜひ行ってみたいです！','ぜひいってみたいです','zehi itte mitai desu','我很想去看看！','私','いつでも案内しますよ！','いつでもあんないしますよ','itsudemo annai shimasu yo','隨時可以帶你逛喔！'],['夜','よる',8],['茶','ちゃ',9],'msg','台湾へ来たらぜひ夜市へ！'],
+      ['寫短篇旅遊日語日記','寫作輸出','〜たり、〜たりしました',[['日記','にっき','nikki','日記'],['写真','しゃしん','shashin','照片'],['充実','じゅうじつ','juujitsu','充實'],['振り返る','ふりかえる','furikaeru','回顧'],['計画','けいかく','keikaku','計畫']],['私','今日はお寺を見たり、','きょうはおてらをみたり','kyou wa otera o mitari','今天看了寺廟，','私','抹茶を飲んだりしました。','まっちゃをのんだりしました','maccha o nondari shimashita','也喝了抹茶。','私','とても充実した一日でした。','とてもじゅうじつしたいちにちでした','totemo juujitsu shita ichinichi deshita','真是充實的一天。','私','明日も楽しみ！','あしたもたのしみ','ashita mo tanoshimi','明天也期待！'],['記','き',10],['想','おも',13],'msg','日記：今日は〇〇へ行って楽しかった。'],
+      ['回覆 LINE 與 Email 訊息','寫作輸出','お世話になっております',[['返信','へんしん','henshin','回覆'],['了解','りょうかい','ryoukai','了解'],['確認','かくにん','kakunin','確認'],['お手数','おてすう','otesuu','麻煩您'],['失礼します','しつれいします','shitsurei shimasu','先告辭了']],['友','明日10時に駅でね！','あした10じにえきでね','ashita 10ji ni eki de ne','明天十點車站見！','私','ご連絡ありがとう、了解です！','ごれんらくありがとう、りょうかいです','gorenraku arigatou, ryoukai desu','謝謝通知，了解！','私','楽しみにしてます。','たのしみにしてます','tanoshimi ni shite masu','我很期待。','友','気をつけて来てね。','きをつけてきてね','ki o tsukete kite ne','路上小心喔。'],['信','しん',9],['連','れん',10],'msg','丁寧返信：ご確認ありがとうございます。'],
+      ['百貨地下街美食巡禮','深度購物','保冷剤・持ち歩き時間',[['デパ地下','デパちか','depachika','百貨地下美食'],['お土産','おみやげ','omiyage','伴手禮'],['和菓子','わがし','wagashi','和菓子'],['日持ち','ひもち','himochi','保存期限'],['手提げ','てさげ','tesage','提袋']],['客','これはどれくらい日持ちしますか。','これはどれくらいひもちしますか','kore wa dore kurai himochi shimasu ka','這個可以放多久？','店','一週間ほどです。','いっしゅうかんほどです','isshuukan hodo desu','大約一週。','客','お土産用の袋をください。','おみやげようのふくろをください','omiyageyou no fukuro o kudasai','請給送禮用的提袋。','店','はい、おつけしますね。','はい、おつけしますね','hai, otsuke shimasu ne','好的馬上附給您。'],['菓','か',11],['冷','れい',7],'sign','賞味期限：お買い上げ日より7日'],
+      ['樂器與興趣用品店對話','深度購物','試奏できますか',[['楽器','がっき','gakki','樂器'],['試奏','しそう','shisou','試彈'],['音色','ねいろ','neiro','音色'],['楽譜','がくふ','gakufu','樂譜'],['手入れ','ていれ','teire','保養']],['客','この楽器、試奏できますか。','このがっき、しそうできますか','kono gakki, shisou dekimasu ka','這樂器可以試彈嗎？','店','はい、ぜひどうぞ。','はい、ぜひどうぞ','hai, zehi douzo','可以，請試試。','客','とても綺麗な音色ですね。','とてもきれいなねいろですね','totemo kireina neiro desu ne','音色非常漂亮呢。','店','こちら人気モデルです。','こちらにんきモデルです','kochira ninki moderu desu','這是人氣款喔。'],['音','おと',9],['弾','ひ',12],'sign','試奏はお気軽にお声がけください'],
+      ['規劃下一趟日本旅行','綜合表達','〜つもりです（打算〜）',[['紅葉','こうよう','kouyou','楓葉'],['桜','さくら','sakura','櫻花'],['温泉地','おんせんち','onsenchi','溫泉勝地'],['予算','よさん','yosan','預算'],['楽しみ','たのしみ','tanoshimi','期待']],['友','次はいつ日本へ行くの？','つぎはいつにほんへいくの','tsugi wa itsu nihon e iku no?','下次何時去日本？','私','秋に紅葉を見に行くつもりです。','あきにこうようをみにいくつもりです','aki ni kouyou o mi ni iku tsumori desu','我打算秋天去看楓葉。','友','いいですね！','いいですね','ii desu ne','真棒呢！','私','温泉もゆっくり楽しみたいです。','おんせんもゆっくりたのしみたいです','onsen mo yukkuri tanoshimitai desu','也想好好享受溫泉。'],['秋','あき',9],['葉','は',12],'msg','次回の旅：秋・京都・温泉'],
+      ['回國機場登機與行李超重','回國實戰','超過料金（超重費）',[['重量','じゅうりょう','juuryou','重量'],['超過','ちょうか','chouka','超重'],['預け入れ','あずけいれ','azukeire','託運'],['機内持ち込み','きないもちこみ','kinai mochikomi','隨身攜帶'],['保安検査','ほあんけんさ','hoan kensa','安檢']],['係','お荷物が二キロ超過しています。','おにもつがにキロちょうかしています','onimotsu ga nikiro chouka shite imasu','行李超重兩公斤。','旅','機内持ち込みに分けますね。','きないもちこみにわけますね','kinai mochikomi ni wakemasu ne','我分一點到隨身行李。','係','ではもう一度計ります。','ではもういちどはかります','dewa mou ichido hakarimasu','那再秤一次。','係','大丈夫です、良い旅を！','だいじょうぶです、よいたびを','daijoubu desu, yoi tabi o','沒問題了，旅途愉快！'],['重','おも',9],['計','はか',9],'sign','手荷物制限：23kg まで'],
+      ['第13週總複習：口語熱身','總複習','整合三個月高頻詞句',[['自信','じしん','jishin','自信'],['上達','じょうたつ','joutatsu','進步'],['習慣','しゅうかん','shuukan','習慣'],['経験','けいけん','keiken','經驗'],['未来','みらい','mirai','未來']],['自','毎日一時間、よく頑張りました。','まいにちいちじかん、よくがんばりました','mainichi ichijikan, yoku ganbarimashita','每天一小時，很努力了。','自','聞ける音が増えました。','きけるおとがふえました','kikeru oto ga fuemashita','聽得懂的聲音變多了。','自','話すのも怖くありません。','はなすのもこわくありません','hanasu no mo kowaku arimasen','開口說也不再害怕了。','自','明日はいよいよ90日目です！','あしたはいよいよ90にちめです','ashita wa iyoiyo 90nichime desu','明天終於第 90 天！'],['習','しゅう',11],['続','つづ',13],'msg','あと1日で90日チャレンジ完走！'],
+      ['全天自由行高擬真對話','綜合模擬','早到晚 100% 日語無縫切換',[['朝食','ちょうしょく','choushoku','早餐'],['観光','かんこう','kankou','觀光'],['免税','めんぜい','menzei','免稅'],['感動','かんどう','kandou','感動'],['お礼','おれい','orei','致謝']],['朝','おはようございます、朝食をお願いします。','おはようございます、ちょうしょくをおねがいします','ohayou gozaimasu, choushoku o onegaishimasu','早安，麻煩早餐。','昼','この定食、ネギ抜きでお願いします。','このていしょく、ねぎぬきでおねがいします','kono teishoku, negi nuki de onegaishimasu','這份定食麻煩不加蔥。','夕','免税手続きをお願いします。','めんぜいてつづきをおねがいします','menzei tetsuzuki o onegaishimasu','麻煩辦理免稅。','夜','今日は本当にありがとうございました！','きょうはほんとうにありがとうございました','kyou wa hontou ni arigatou gozaimashita','今天真的非常感謝您！'],['夢','ゆめ',13],['叶','かな',5],'msg','Day 89 全天模擬：早→午→逛街→晚'],
+      ['Day 90 畢業總模擬與未來計畫','畢業總結','90 天・90 小時全數達標！',[['修了','しゅうりょう','shuuryou','修畢完成'],['誇り','ほこり','hokori','驕傲'],['継続','けいぞく','keizoku','持續'],['仲間','なかま','nakama','夥伴'],['ありがとう','ありがとう','arigatou','謝謝']],['自','90日間、ついに完走しました！','きゅうじゅうにちかん、ついにかんそうしました','kyuujuunichikan, tsuini kansou shimashita','90 天終於完賽了！','友','本当に素晴らしい達成です！','ほんとうにすばらしいたっせいです','hontou ni subarashii tassei desu','真是太棒的成就！','自','これからも毎日少しずつ使います。','これからもまいにちすこしずつづかいます','korekara mo mainichi sukoshi zutsu tsukaimasu','今後也每天用一點點。','自','次の日本旅行が楽しみです！','つぎのにほんりょこうがたのしみです','tsugi no nihon ryokou ga tanoshimi desu','超期待下次日本旅行！'],['卒','そつ',8],['業','ぎょう',13],'msg','🎓 恭喜畢業！已完成日語 90 天（90 小時）實戰計畫。\n後續建議：持續每週 3 天看日語短影音與旅遊前複習口袋本！']
+    ];
+
+    function splitSegs(s) {
+      if (s.includes('、')) return s.split('、').map((x, idx, arr) => idx < arr.length - 1 ? x + '、' : x);
+      const n = Math.max(2, Math.ceil(s.length / 3));
+      return [s.slice(0, n), s.slice(n, n * 2), s.slice(n * 2)].filter(Boolean);
+    }
+
+    const CURRICULUM = RAW_90.map((r, i) => {
+      const day = i + 1;
+      const month = day <= 30 ? 1 : day <= 60 ? 2 : 3;
+      const week = Math.ceil(day / 7);
+      const vocab = r[3].map(v => ({ jp: v[0], kana: v[1], romaji: v[2], zh: v[3] }));
+      const dl = r[4];
+      const dialogue = [];
+      for (let k = 0; k < dl.length; k += 5) {
+        dialogue.push({ speaker: dl[k], jp: dl[k+1], kana: dl[k+2], romaji: dl[k+3], zh: dl[k+4] });
+      }
+      const wr = [
+        { char: r[5][0], read: r[5][1], strokes: r[5][2] },
+        { char: r[6][0], read: r[6][1], strokes: r[6][2] }
+      ];
+      const qv = vocab[0];
+      const targetS = dialogue[1] ? dialogue[1].jp : dialogue[0].jp;
+      const segs = splitSegs(targetS);
+      return {
+        day, month, week,
+        title: r[0], category: r[1], grammar: r[2],
+        goal: `掌握「${r[0]}」情境核心表達，完成每日 60 分鐘暖身與聽說讀寫實戰。`,
+        vocab, dialogue, write: wr,
+        readStyle: r[7], readText: r[8],
+        listenQuiz: {
+          prompt: qv.jp,
+          q: `剛才播放的「${qv.jp}」是什麼意思？`,
+          options: [qv.zh, vocab[1].zh, vocab[2].zh],
+          answer: 0,
+          explain: `「${qv.jp}（${qv.kana}）」＝「${qv.zh}」。`
+        },
+        readQuiz: {
+          q: `這則「${r[1]}」素材最符合哪個情境？`,
+          options: [r[0], '氣象警報通知', '銀行匯款規定'],
+          answer: 0,
+          explain: `本卡片對應 Day ${day}「${r[0]}」實戰情境。`
+        },
+        subPractice: [
+          { jp: `${dialogue[0].jp.replace(/。$/, '')}、${vocab[0].jp}。`, zh: `替換練習 1：融入「${vocab[0].zh}」` },
+          { jp: `${vocab[1].jp}を お願いします。`, zh: `替換練習 2：麻煩給我／幫我處理「${vocab[1].zh}」` }
+        ],
+        scramble: { zh: dialogue[1] ? dialogue[1].zh : dialogue[0].zh, target: segs, shuffled: [...segs].reverse() }
+      };
+    });
+
+    // =========================================================================
+    // 2. 高穩定度 SpeechEngine（iPadOS Safari 慢速跟讀與防吞音佇列）
+    // =========================================================================
+    window.__activeUtterances = []; // 全域保存避免 GC 吃掉 onend
+
+    const SpeechEngine = {
+      rate: 1.0,
+      pauseMode: '3', // '0' | '2' | '3' | '5' | 'auto'
+      beepEnabled: true,
+      voices: [],
+      selectedVoiceURI: '',
+      sessionId: 0,
+      watchdogTimer: null,
+      countdownTimer: null,
+      queueTimer: null,
+      audioCtx: null,
+      isPlayingSeq: false,
+
+      init() {
+        this.detectVoices();
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.onvoiceschanged = () => this.detectVoices();
+          // iPad Safari 初期輪詢重試
+          let tries = 0;
+          const poll = setInterval(() => {
+            this.detectVoices();
+            tries++;
+            if (this.voices.length > 0 || tries >= 8) clearInterval(poll);
+          }, 500);
+        }
+      },
+
+      detectVoices() {
+        if (!('speechSynthesis' in window)) {
+          document.getElementById('voiceStatusText').textContent = '此瀏覽器不支援語音';
+          document.getElementById('noVoiceHint').classList.remove('hidden');
+          return;
+        }
+        const all = window.speechSynthesis.getVoices() || [];
+        const jaList = all.filter(v => v.lang && v.lang.toLowerCase().startsWith('ja'));
+        this.voices = jaList;
+
+        const sel = document.getElementById('voiceSelect');
+        const statusEl = document.getElementById('voiceStatusText');
+        const hintEl = document.getElementById('noVoiceHint');
+
+        if (jaList.length === 0) {
+          statusEl.textContent = '未偵測到日文語音';
+          sel.innerHTML = '<option value="">系統預設 (ja-JP)</option>';
+          hintEl.classList.remove('hidden');
+          return;
+        }
+
+        hintEl.classList.add('hidden');
+        // 優先選取高音質日文語音：Kyoko / Otoya / Enhanced / Premium
+        if (!this.selectedVoiceURI || !jaList.find(v => v.voiceURI === this.selectedVoiceURI)) {
+          const score = (v) => {
+            const n = (v.name + ' ' + v.voiceURI).toLowerCase();
+            let s = 0;
+            if (v.lang === 'ja-JP') s += 10;
+            if (n.includes('enhanced') || n.includes('premium') || n.includes('強化')) s += 30;
+            if (n.includes('kyoko')) s += 20;
+            if (n.includes('otoya')) s += 18;
+            return s;
+          };
+          const best = [...jaList].sort((a, b) => score(b) - score(a))[0];
+          this.selectedVoiceURI = best.voiceURI;
+        }
+
+        sel.innerHTML = jaList.map(v => `<option value="${escapeHtml(v.voiceURI)}" ${v.voiceURI === this.selectedVoiceURI ? 'selected' : ''}>${escapeHtml(v.name)} (${v.lang})</option>`).join('');
+        const cur = jaList.find(v => v.voiceURI === this.selectedVoiceURI);
+        statusEl.textContent = cur ? `語音：${cur.name}` : '語音已就緒';
+      },
+
+      getVoiceObj() {
+        return this.voices.find(v => v.voiceURI === this.selectedVoiceURI) || this.voices[0] || null;
+      },
+
+      selectVoice(uri) {
+        this.selectedVoiceURI = uri;
+        const v = this.getVoiceObj();
+        if (v) document.getElementById('voiceStatusText').textContent = `語音：${v.name}`;
+        saveState();
+      },
+
+      setRate(r) {
+        this.rate = Number(r);
+        document.querySelectorAll('.rate-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.rate) === this.rate));
+        state.rate = this.rate;
+        saveState();
+        showToast(`已切換語速：${this.rate}x`);
+      },
+
+      setPauseMode(m) {
+        this.pauseMode = m;
+        state.pauseMode = m;
+        saveState();
+      },
+
+      setBeep(flag) {
+        this.beepEnabled = flag;
+        state.beepEnabled = flag;
+        saveState();
+      },
+
+      playBeep() {
+        if (!this.beepEnabled) return;
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          if (!this.audioCtx) this.audioCtx = new AC();
+          if (this.audioCtx.state === 'suspended') this.audioCtx.resume();
+          const osc = this.audioCtx.createOscillator();
+          const gain = this.audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(660, this.audioCtx.currentTime);
+          gain.gain.setValueAtTime(0.08, this.audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, this.audioCtx.currentTime + 0.14);
+          osc.connect(gain); gain.connect(this.audioCtx.destination);
+          osc.start(); osc.stop(this.audioCtx.currentTime + 0.15);
+        } catch (e) {}
+      },
+
+      unlockAndTest() {
+        this.playBeep();
+        this.speakOne('こんにちは、練習を始めましょう。');
+      },
+
+      stop() {
+        this.sessionId++;
+        this.isPlayingSeq = false;
+        clearTimeout(this.watchdogTimer);
+        clearTimeout(this.queueTimer);
+        clearInterval(this.countdownTimer);
+        window.__activeUtterances = [];
+        document.getElementById('shadowCountdownBox').classList.add('hidden');
+        document.querySelectorAll('.dlg-item').forEach(el => el.classList.remove('playing'));
+        if ('speechSynthesis' in window) {
+          try { window.speechSynthesis.cancel(); } catch (e) {}
+        }
+      },
+
+      calcPauseSec(text) {
+        if (this.pauseMode === '0') return 0;
+        if (this.pauseMode === 'auto') {
+          const sec = Math.max(2, Math.min(6, Math.round(text.length * 0.22)));
+          return sec;
+        }
+        return Number(this.pauseMode) || 0;
+      },
+
+      speakOne(text, onDone = null) {
+        this.stop();
+        const myId = this.sessionId;
+        this._speakInternal(text, myId, onDone);
+      },
+
+      _speakInternal(text, myId, onDone) {
+        if (!('speechSynthesis' in window)) {
+          showToast('此瀏覽器不支援語音合成');
+          if (onDone) onDone();
+          return;
+        }
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+
+        // 100ms 緩衝防止 Safari 連點吞音
+        this.queueTimer = setTimeout(() => {
+          if (myId !== this.sessionId) return;
+          try {
+            if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+          } catch (e) {}
+
+          const u = new SpeechSynthesisUtterance(text);
+          u.lang = 'ja-JP';
+          u.rate = this.rate; // 每句明確重新綁定當前語速
+          const vo = this.getVoiceObj();
+          if (vo) u.voice = vo;
+
+          window.__activeUtterances.push(u);
+
+          let finished = false;
+          const finish = () => {
+            if (finished || myId !== this.sessionId) return;
+            finished = true;
+            clearTimeout(this.watchdogTimer);
+            const idx = window.__activeUtterances.indexOf(u);
+            if (idx >= 0) window.__activeUtterances.splice(idx, 1);
+            if (onDone) onDone();
+          };
+
+          u.onend = finish;
+          u.onerror = finish;
+
+          // 安全逾時保護（Watchdog）：避免遺失 onend 卡死
+          const estMs = Math.max(5000, Math.round((text.length * 360) / Math.max(0.4, this.rate)) + 3000);
+          this.watchdogTimer = setTimeout(finish, estMs);
+
+          try {
+            window.speechSynthesis.speak(u);
+          } catch (e) {
+            finish();
+          }
+        }, 100);
+      },
+
+      _runCountdown(sec, label, myId, nextFn) {
+        if (sec <= 0) { nextFn(); return; }
+        const box = document.getElementById('shadowCountdownBox');
+        const fill = document.getElementById('shadowCountdownFill');
+        const secEl = document.getElementById('shadowCountdownSec');
+        const lblEl = document.getElementById('shadowCountdownLabel');
+        box.classList.remove('hidden');
+        lblEl.textContent = label;
+        const totalMs = sec * 1000;
+        const start = Date.now();
+        clearInterval(this.countdownTimer);
+        this.countdownTimer = setInterval(() => {
+          if (myId !== this.sessionId) {
+            clearInterval(this.countdownTimer);
+            box.classList.add('hidden');
+            return;
+          }
+          const left = Math.max(0, totalMs - (Date.now() - start));
+          secEl.textContent = `${(left / 1000).toFixed(1)}s`;
+          fill.style.width = `${(left / totalMs) * 100}%`;
+          if (left <= 0) {
+            clearInterval(this.countdownTimer);
+            box.classList.add('hidden');
+            this.playBeep();
+            nextFn();
+          }
+        }, 80);
+      },
+
+      loopSingle(text, times = 3) {
+        this.stop();
+        const myId = this.sessionId;
+        this.isPlayingSeq = true;
+        let count = 0;
+        const run = () => {
+          if (myId !== this.sessionId || count >= times) {
+            this.isPlayingSeq = false;
+            return;
+          }
+          count++;
+          showToast(`單句循環第 ${count} / ${times} 次 (${this.rate}x)`);
+          this._speakInternal(text, myId, () => {
+            if (count >= times) { this.isPlayingSeq = false; return; }
+            this._runCountdown(this.calcPauseSec(text), `🗣️ 輪到你跟讀（${count}/${times}）`, myId, run);
+          });
+        };
+        run();
+      },
+
+      playDialogueSeq() {
+        this.stop();
+        const myId = this.sessionId;
+        const c = CURRICULUM[state.currentDay - 1];
+        this.isPlayingSeq = true;
+        let idx = 0;
+        const run = () => {
+          document.querySelectorAll('.dlg-item').forEach(el => el.classList.remove('playing'));
+          if (myId !== this.sessionId || idx >= c.dialogue.length) {
+            this.isPlayingSeq = false;
+            return;
+          }
+          const row = document.getElementById(`dlg-row-${idx}`);
+          if (row) {
+            row.classList.add('playing');
+            row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+          const line = c.dialogue[idx].jp;
+          this._speakInternal(line, myId, () => {
+            idx++;
+            if (idx >= c.dialogue.length) {
+              document.querySelectorAll('.dlg-item').forEach(el => el.classList.remove('playing'));
+              this.isPlayingSeq = false;
+              return;
+            }
+            this._runCountdown(this.calcPauseSec(line), '🗣️ 輪到你跟讀，倒數後播下一句', myId, run);
+          });
+        };
+        run();
+      }
+    };
+
+    // =========================================================================
+    // 3. 狀態管理與 safe localStorage
+    // =========================================================================
+    const STORE_KEY = 'jp90_ipad_v2';
+    const MOD_MINS = { warmup: 10, listen: 15, speak: 15, read: 10, write: 10 };
+    const MOD_NAMES = { warmup: '暖身', listen: '聽', speak: '說', read: '讀', write: '寫' };
+
+    let state = {
+      theme: 'light',
+      currentDay: 1,
+      currentTab: 'warmup',
+      sidebarMonth: 1,
+      rate: 1.0,
+      pauseMode: '3',
+      beepEnabled: true,
+      prefs: { kana: true, romaji: true, zh: true },
+      days: {},
+      completedDates: [],
+      favorites: [],
+      srsLevel: {}, // { jp: 0|1|2 } 忘記/模糊/熟悉
+      speakCounts: {},
+      lastBackup: ''
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = { ...state, ...parsed, prefs: { ...state.prefs, ...(parsed.prefs || {}) } };
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function getDD(day) {
+      if (!state.days[day]) {
+        state.days[day] = { mods: { warmup: false, listen: false, speak: false, read: false, write: false }, mins: 0, note: '' };
+      }
+      return state.days[day];
+    }
+
+    function isDone(day) {
+      const m = getDD(day).mods;
+      return m.warmup && m.listen && m.speak && m.read && m.write;
+    }
+
+    function todayStr() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function touchActivity() {
+      const t = todayStr();
+      if (!state.completedDates.includes(t)) state.completedDates.push(t);
+    }
+
+    function calcStreak() {
+      const arr = Array.from(new Set(state.completedDates)).sort().reverse();
+      if (!arr.length) return 0;
+      const t = todayStr();
+      const y = new Date(); y.setDate(y.getDate() - 1);
+      const yStr = `${y.getFullYear()}-${String(y.getMonth() + 1).padStart(2, '0')}-${String(y.getDate()).padStart(2, '0')}`;
+      if (arr[0] !== t && arr[0] !== yStr) return 0;
+      let s = 1;
+      for (let i = 1; i < arr.length; i++) {
+        const d1 = new Date(arr[i - 1] + 'T00:00:00');
+        const d2 = new Date(arr[i] + 'T00:00:00');
+        if (Math.round((d1 - d2) / 86400000) === 1) s++; else break;
+      }
+      return s;
+    }
+
+    function escapeHtml(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+    function escAttr(s) { return String(s).replace(/\\/g,'\\\\').replace(/'/g,"\\'"); }
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg; el.classList.remove('hidden');
+      clearTimeout(window.__toastT);
+      window.__toastT = setTimeout(() => el.classList.add('hidden'), 2200);
+    }
+
+    // =========================================================================
+    // 4. 計時器與介面控制
+    // =========================================================================
+    let tSec = 600, tInt = null, tRun = false;
+    function syncTimer(tab) {
+      pauseTimer();
+      tSec = (MOD_MINS[tab] || 10) * 60;
+      document.getElementById('timerLabel').textContent = `${MOD_NAMES[tab]}${MOD_MINS[tab]}m`;
+      renderTimer();
+    }
+    function renderTimer() {
+      const m = Math.floor(tSec / 60), s = tSec % 60;
+      document.getElementById('timerDisplay').textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+    }
+    function toggleTimer() {
+      if (tRun) { pauseTimer(); return; }
+      tRun = true;
+      document.getElementById('timerPlayBtn').textContent = '⏸';
+      tInt = setInterval(() => {
+        if (tSec > 0) {
+          tSec--; renderTimer();
+          if (tSec % 60 === 0) { getDD(state.currentDay).mins++; touchActivity(); saveState(); updateHeader(); }
+        } else {
+          pauseTimer(); SpeechEngine.playBeep(); showToast('已完成本模組建議時間！');
+        }
+      }, 1000);
+    }
+    function pauseTimer() { tRun = false; clearInterval(tInt); document.getElementById('timerPlayBtn').textContent = '▶'; }
+    function resetTimer() { syncTimer(state.currentTab); }
+    function adjustTimer(d) { tSec = Math.max(60, tSec + d); renderTimer(); }
+
+    let subbarOpen = true;
+    function toggleSubbar() {
+      subbarOpen = !subbarOpen;
+      document.getElementById('subbarWrap').classList.toggle('hidden', !subbarOpen);
+      document.getElementById('subbarToggleBtn').textContent = subbarOpen ? '▲ 控制' : '▼ 控制';
+    }
+
+    function applyTheme() {
+      const d = state.theme === 'dark';
+      document.documentElement.classList.toggle('dark', d);
+      document.getElementById('themeBtn').textContent = d ? '☀️' : '🌙';
+    }
+    function toggleTheme() { state.theme = state.theme === 'dark' ? 'light' : 'dark'; applyTheme(); saveState(); redrawCanvas(); }
+
+    function updatePrefs() {
+      state.prefs.kana = document.getElementById('chkKana').checked;
+      state.prefs.romaji = document.getElementById('chkRomaji').checked;
+      state.prefs.zh = document.getElementById('chkZh').checked;
+      saveState();
+      renderModule();
+    }
+
+    function toggleSidebar(open) {
+      document.getElementById('sidebar').classList.toggle('open', open);
+      document.getElementById('sidebarBackdrop').classList.toggle('hidden', !open);
+      if (open) renderSidebar();
+    }
+    function setSidebarMonth(m) { state.sidebarMonth = m; renderSidebar(); }
+    function renderSidebar() {
+      document.querySelectorAll('.sbm-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.m) === state.sidebarMonth));
+      const list = CURRICULUM.filter(c => c.month === state.sidebarMonth);
+      document.getElementById('sidebarList').innerHTML = list.map(c => {
+        const m = getDD(c.day).mods;
+        const done = isDone(c.day);
+        return `
+          <button class="day-nav-item ${c.day === state.currentDay ? 'active' : ''} ${done ? 'done' : ''}" onclick="openDay(${c.day});toggleSidebar(false);">
+            <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Day ${c.day}｜${escapeHtml(c.title)}</span>
+            <span class="nav-dots">
+              <span class="dot ${m.warmup?'ok':''}"></span>
+              <span class="dot ${m.listen?'ok':''}"></span>
+              <span class="dot ${m.speak?'ok':''}"></span>
+              <span class="dot ${m.read?'ok':''}"></span>
+              <span class="dot ${m.write?'ok':''}"></span>
+            </span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 5. 課程渲染與五大分頁
+    // =========================================================================
+    function openDay(day) {
+      if (day < 1 || day > 90) return;
+      SpeechEngine.stop();
+      state.currentDay = day;
+      state.sidebarMonth = CURRICULUM[day - 1].month;
+      writeIdx = 0; strokes = [];
+      saveState();
+      updateHeader();
+      switchTab('warmup');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateHeader() {
+      const c = CURRICULUM[state.currentDay - 1];
+      const dd = getDD(c.day);
+      const mName = c.month === 1 ? '第 1 個月・生存基礎' : c.month === 2 ? '第 2 個月・自由行進階' : '第 3 個月・N4 自然交流';
+      document.getElementById('topDayTitle').textContent = `Day ${c.day}｜${c.title}`;
+      document.getElementById('topDaySub').textContent = `${mName}・第 ${c.week} 週`;
+      document.getElementById('lCat').textContent = c.category;
+      document.getElementById('lMinBadge').textContent = `已學 ${dd.mins} 分`;
+      document.getElementById('lDoneBadge').classList.toggle('hidden', !isDone(c.day));
+      document.getElementById('lProgressMini').textContent = `Day ${c.day} / 90`;
+      document.getElementById('lTitle').textContent = `Day ${c.day}｜${c.title}`;
+      document.getElementById('lGoal').textContent = c.goal;
+      document.getElementById('lGrammar').textContent = c.grammar;
+      document.getElementById('dayNoteInput').value = dd.note || '';
+      document.getElementById('doneBtnDay').textContent = c.day;
+      document.getElementById('prevBtn').disabled = c.day === 1;
+      document.getElementById('nextBtn').disabled = c.day === 90;
+    }
+
+    function speakGrammarExample() {
+      const c = CURRICULUM[state.currentDay - 1];
+      SpeechEngine.speakOne(c.dialogue[0].jp);
+    }
+
+    function saveNote(val) {
+      getDD(state.currentDay).note = val;
+      saveState();
+      const el = document.getElementById('noteSavedText');
+      el.textContent = '儲存中...';
+      clearTimeout(window.__nt);
+      window.__nt = setTimeout(() => el.textContent = '已同步', 350);
+    }
+
+    function switchTab(tab) {
+      SpeechEngine.stop();
+      state.currentTab = tab;
+      document.querySelectorAll('.mod-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      syncTimer(tab);
+      renderModule();
+    }
+
+    function toggleModDone(k) {
+      const dd = getDD(state.currentDay);
+      dd.mods[k] = !dd.mods[k];
+      if (dd.mods[k]) {
+        if (dd.mins < MOD_MINS[k]) dd.mins += MOD_MINS[k];
+        touchActivity();
+        showToast(`已完成「${MOD_NAMES[k]}」✓`);
+      }
+      saveState();
+      updateHeader();
+      renderModule();
+    }
+
+    function completeEntireDay() {
+      const dd = getDD(state.currentDay);
+      ['warmup','listen','speak','read','write'].forEach(k => dd.mods[k] = true);
+      if (dd.mins < 60) dd.mins = 60;
+      touchActivity();
+      saveState();
+      updateHeader();
+      renderModule();
+      showToast(`🎉 恭喜完成 Day ${state.currentDay}！`);
+    }
+
+    function setSrs(jp, lvl) {
+      state.srsLevel[jp] = lvl;
+      saveState();
+      showToast(lvl === 2 ? '已標記熟悉' : lvl === 1 ? '已標記模糊，將於近期複習' : '已標記忘記，加強複習');
+      renderModule();
+    }
+
+    function toggleFav(jp) {
+      const i = state.favorites.indexOf(jp);
+      if (i >= 0) state.favorites.splice(i, 1); else state.favorites.push(jp);
+      saveState();
+      renderModule();
+      if (!document.getElementById('vocabModal').classList.contains('hidden')) renderVocabModal();
+    }
+
+    function getSrsWords() {
+      const d = state.currentDay;
+      const list = [];
+      [d - 1, d - 3, d - 7].filter(x => x >= 1).forEach(pd => {
+        CURRICULUM[pd - 1].vocab.slice(0, 2).forEach(v => list.push({ ...v, src: `Day ${pd}` }));
+      });
+      state.favorites.slice(0, 3).forEach(jp => {
+        if (!list.find(x => x.jp === jp)) {
+          for (const c of CURRICULUM) {
+            const f = c.vocab.find(v => v.jp === jp);
+            if (f) { list.push({ ...f, src: '★收藏' }); break; }
+          }
+        }
+      });
+      return list;
+    }
+
+    function renderModule() {
+      const c = CURRICULUM[state.currentDay - 1];
+      const dd = getDD(c.day);
+      const { kana, romaji, zh } = state.prefs;
+      const body = document.getElementById('moduleBody');
+      const doneBtn = (k) => `<button class="ctrl-btn ${dd.mods[k]?'matcha':'primary'}" style="width:100%;" onclick="toggleModDone('${k}')">${dd.mods[k] ? `✓ 已完成「${MOD_NAMES[k]}」` : `標記完成「${MOD_NAMES[k]}」模組`}</button>`;
+
+      // ---- 1. 暖身 / SRS ----
+      if (state.currentTab === 'warmup') {
+        const srs = getSrsWords();
+        body.innerHTML = `
+          <div class="card">
+            <div class="card-title"><span>🔁 SRS 間隔重複暖身（前 1・3・7 天 ＆ 收藏）</span></div>
+            ${srs.length ? `
+              <div class="vocab-grid">
+                ${srs.map(v => {
+                  const lv = state.srsLevel[v.jp];
+                  return `
+                    <div class="vocab-item">
+                      <div style="display:flex;justify-content:space-between;gap:6px;">
+                        <div>
+                          <span class="badge gold">${v.src}</span>
+                          <div class="font-jp" style="font-size:18px;font-weight:700;margin-top:4px;">${escapeHtml(v.jp)}</div>
+                          ${kana ? `<div class="font-jp" style="font-size:12px;color:var(--indigo);">${escapeHtml(v.kana)}</div>` : ''}
+                          ${zh ? `<div style="font-size:13px;font-weight:600;">${escapeHtml(v.zh)}</div>` : ''}
+                        </div>
+                        <button class="ctrl-btn compact" onclick="SpeechEngine.speakOne('${escAttr(v.jp)}')">🔊</button>
+                      </div>
+                      <div style="display:flex;gap:4px;">
+                        <button class="ctrl-btn compact ${lv===0?'accent':''}" style="flex:1;" onclick="setSrs('${escAttr(v.jp)}',0)">忘記</button>
+                        <button class="ctrl-btn compact" style="flex:1;" onclick="setSrs('${escAttr(v.jp)}',1)">模糊</button>
+                        <button class="ctrl-btn compact ${lv===2?'matcha':''}" style="flex:1;" onclick="setSrs('${escAttr(v.jp)}',2)">熟悉</button>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            ` : `<p style="font-size:13px;color:var(--text-muted);">今天是 Day 1，直接熟記下方 5 個今日核心單字即可！</p>`}
+          </div>
+
+          <div class="card">
+            <div class="card-title"><span>✨ 今日 5 大核心單字</span></div>
+            <div class="vocab-grid">
+              ${c.vocab.map(v => {
+                const fav = state.favorites.includes(v.jp);
+                return `
+                  <div class="vocab-item">
+                    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px;">
+                      <div>
+                        <div class="font-jp" style="font-size:18px;font-weight:700;">${escapeHtml(v.jp)}</div>
+                        ${kana ? `<div class="font-jp" style="font-size:12px;color:var(--indigo);">${escapeHtml(v.kana)}</div>` : ''}
+                        ${romaji ? `<div style="font-size:11px;color:var(--text-muted);">${escapeHtml(v.romaji)}</div>` : ''}
+                        ${zh ? `<div style="font-size:13px;font-weight:600;margin-top:2px;">${escapeHtml(v.zh)}</div>` : ''}
+                      </div>
+                      <button class="ctrl-btn compact" style="color:${fav?'var(--gold)':'var(--text-muted)'};" onclick="toggleFav('${escAttr(v.jp)}')">★</button>
+                    </div>
+                    <div style="display:flex;gap:6px;">
+                      <button class="ctrl-btn compact" style="flex:1;" onclick="SpeechEngine.speakOne('${escAttr(v.jp)}')">🔊 播放</button>
+                      <button class="ctrl-btn compact" style="flex:1;" onclick="SpeechEngine.loopSingle('${escAttr(v.jp)}',3)">🔁 循環×3</button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+          ${doneBtn('warmup')}
+        `;
+      }
+
+      // ---- 2. 聽力實戰 ----
+      if (state.currentTab === 'listen') {
+        body.innerHTML = `
+          <div class="card">
+            <div class="card-title">
+              <span>🎧 實戰對話（支援慢速跟讀停頓倒數）</span>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button class="ctrl-btn compact primary" onclick="SpeechEngine.playDialogueSeq()">▶ 整段連續跟讀</button>
+                <button class="ctrl-btn compact accent" onclick="SpeechEngine.stop()">■ 停止</button>
+              </div>
+            </div>
+            ${c.dialogue.map((d, i) => `
+              <div class="dlg-item" id="dlg-row-${i}">
+                <div style="min-width:0;flex:1;">
+                  <span class="badge">${escapeHtml(d.speaker)}</span>
+                  <div class="font-jp" style="font-size:16px;font-weight:700;margin-top:4px;">${escapeHtml(d.jp)}</div>
+                  ${kana ? `<div class="font-jp" style="font-size:12px;color:var(--indigo);">${escapeHtml(d.kana)}</div>` : ''}
+                  ${romaji ? `<div style="font-size:11px;color:var(--text-muted);">${escapeHtml(d.romaji)}</div>` : ''}
+                  ${zh ? `<div style="font-size:13px;color:var(--text-muted);margin-top:2px;">${escapeHtml(d.zh)}</div>` : ''}
+                </div>
+                <div style="display:flex;flex-direction:column;gap:5px;flex-shrink:0;">
+                  <button class="ctrl-btn compact" onclick="SpeechEngine.speakOne('${escAttr(d.jp)}')">🔊</button>
+                  <button class="ctrl-btn compact" onclick="SpeechEngine.loopSingle('${escAttr(d.jp)}',3)">🔁×3</button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <span>聽力選擇測驗</span>
+              <button class="ctrl-btn compact accent" onclick="SpeechEngine.speakOne('${escAttr(c.listenQuiz.prompt)}')">▶ 重播音訊</button>
+            </div>
+            <p style="font-size:14px;font-weight:600;margin-bottom:8px;">${escapeHtml(c.listenQuiz.q)}</p>
+            ${c.listenQuiz.options.map((o, idx) => `<button class="opt-btn" onclick="checkQuiz('listen',${idx},${c.listenQuiz.answer})">${escapeHtml(o)}</button>`).join('')}
+            <div id="qf-listen" class="hidden"></div>
+          </div>
+          ${doneBtn('listen')}
+        `;
+      }
+
+      // ---- 3. 口說跟讀 ----
+      if (state.currentTab === 'speak') {
+        const kp = c.dialogue[1] || c.dialogue[0];
+        const cnt = state.speakCounts[c.day] || 0;
+        body.innerHTML = `
+          <div class="card">
+            <div class="card-title"><span>🗣️ 今日核心跟讀句</span></div>
+            <div style="padding:16px;border-radius:12px;background:var(--surface-2);border:1px solid var(--border);text-align:center;">
+              <div class="font-jp" style="font-size:22px;font-weight:700;">${escapeHtml(kp.jp)}</div>
+              ${kana ? `<div class="font-jp" style="font-size:13px;color:var(--indigo);margin-top:4px;">${escapeHtml(kp.kana)}</div>` : ''}
+              ${romaji ? `<div style="font-size:12px;color:var(--text-muted);">${escapeHtml(kp.romaji)}</div>` : ''}
+              ${zh ? `<div style="font-size:14px;font-weight:600;margin-top:6px;">${escapeHtml(kp.zh)}</div>` : ''}
+              <div style="margin-top:12px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;">
+                <button class="ctrl-btn primary" onclick="SpeechEngine.speakOne('${escAttr(kp.jp)}')">🔊 依當前語速播放</button>
+                <button class="ctrl-btn accent" onclick="SpeechEngine.loopSingle('${escAttr(kp.jp)}',3)">🔁 單句循環跟讀 ×3</button>
+              </div>
+            </div>
+            <div style="margin-top:12px;display:grid;gap:8px;">
+              ${c.subPractice.map(sp => `
+                <div style="padding:10px 12px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                  <div>
+                    <div class="font-jp" style="font-weight:700;font-size:14px;">${escapeHtml(sp.jp)}</div>
+                    <div style="font-size:12px;color:var(--text-muted);">${escapeHtml(sp.zh)}</div>
+                  </div>
+                  <button class="ctrl-btn compact" onclick="SpeechEngine.speakOne('${escAttr(sp.jp)}')">🔊</button>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title"><span>麥克風辨識 ＆ 自我跟讀計數器</span></div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <button class="ctrl-btn accent" style="flex:1;min-width:180px;" onclick="startMicCheck('${escAttr(kp.jp)}')">🎤 開始麥克風辨識</button>
+              <button class="ctrl-btn matcha" style="flex:1;min-width:180px;" onclick="incSpeakCount()">✓ 跟讀一次（<span id="spCnt">${cnt}</span> / 3）</button>
+            </div>
+            <div id="micFeedback" class="hidden feedback ok"></div>
+          </div>
+          ${doneBtn('speak')}
+        `;
+      }
+
+      // ---- 4. 閱讀理解 ----
+      if (state.currentTab === 'read') {
+        const cls = c.readStyle === 'receipt' ? 'read-receipt' : c.readStyle === 'menu' ? 'read-menu' : c.readStyle === 'msg' ? 'read-msg' : 'read-sign';
+        body.innerHTML = `
+          <div class="card">
+            <div class="card-title">
+              <span>📖 仿真生活載體閱讀</span>
+              <button class="ctrl-btn compact" onclick="SpeechEngine.speakOne('${escAttr(c.readText.replace(/\n/g,'。'))}')">🔊 朗讀全文</button>
+            </div>
+            <div class="read-card ${cls}">${escapeHtml(c.readText)}</div>
+            <div style="margin-top:12px;">
+              <div style="font-size:12px;color:var(--text-muted);margin-bottom:6px;">點擊關鍵單字膠囊發音：</div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                ${c.vocab.map(v => `<button class="chip" onclick="SpeechEngine.speakOne('${escAttr(v.jp)}');showToast('${escAttr(v.jp)}＝${escAttr(v.zh)}')">${escapeHtml(v.jp)}</button>`).join('')}
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title"><span>閱讀理解測驗</span></div>
+            <p style="font-size:14px;font-weight:600;margin-bottom:8px;">${escapeHtml(c.readQuiz.q)}</p>
+            ${c.readQuiz.options.map((o, idx) => `<button class="opt-btn" onclick="checkQuiz('read',${idx},${c.readQuiz.answer})">${escapeHtml(o)}</button>`).join('')}
+            <div id="qf-read" class="hidden"></div>
+          </div>
+          ${doneBtn('read')}
+        `;
+      }
+
+      // ---- 5. 寫作與 Apple Pencil 手寫板 ----
+      if (state.currentTab === 'write') {
+        const w = c.write[writeIdx] || c.write[0];
+        body.innerHTML = `
+          <div class="card">
+            <div class="card-title">
+              <span>✍️ Apple Pencil 米字格手寫板</span>
+              <div style="display:flex;gap:6px;">
+                ${c.write.map((it, idx) => `<button class="ctrl-btn compact ${idx===writeIdx?'primary':''}" onclick="setWriteIdx(${idx})">${escapeHtml(it.char)}</button>`).join('')}
+                <button class="ctrl-btn compact" onclick="SpeechEngine.speakOne('${escAttr(w.char)}')">🔊 聽發音</button>
+              </div>
+            </div>
+            <div class="write-layout">
+              <div class="canvas-box"><canvas id="writingCanvas"></canvas></div>
+              <div style="flex:1;min-width:220px;display:flex;flex-direction:column;gap:10px;">
+                <div style="padding:12px;border-radius:12px;background:var(--surface-2);border:1px solid var(--border);">
+                  <div class="font-jp" style="font-size:26px;font-weight:700;color:var(--indigo);">${escapeHtml(w.char)} <span style="font-size:14px;font-weight:400;color:var(--text-muted);">(${escapeHtml(w.read)})・${w.strokes} 畫</span></div>
+                </div>
+                <label style="display:inline-flex;align-items:center;gap:8px;padding:10px 12px;border-radius:10px;background:var(--indigo-soft);font-size:13px;font-weight:600;cursor:pointer;">
+                  <input type="checkbox" id="pencilOnlyChk" ${pencilOnly?'checked':''} onchange="pencilOnly=this.checked;showToast(pencilOnly?'已開啟僅限 Apple Pencil 防誤觸':'已允許手指與觸控筆書寫')" style="width:18px;height:18px;accent-color:var(--indigo);" />
+                  僅限 Apple Pencil（防手掌誤觸）
+                </label>
+                <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                  <button class="ctrl-btn compact" onclick="guideOn=!guideOn;redrawCanvas()">描紅開關</button>
+                  <button class="ctrl-btn compact" onclick="penWidth=4">細</button>
+                  <button class="ctrl-btn compact" onclick="penWidth=7">中</button>
+                  <button class="ctrl-btn compact" onclick="penWidth=11">粗</button>
+                  <button class="ctrl-btn compact" style="color:#23272E;" onclick="penColor='#23272E'">墨</button>
+                  <button class="ctrl-btn compact" style="color:#26466D;" onclick="penColor='#26466D'">靛</button>
+                  <button class="ctrl-btn compact" style="color:#C74C3C;" onclick="penColor='#C74C3C'">朱</button>
+                  <button class="ctrl-btn compact" onclick="strokes.pop();redrawCanvas()">↩ 復原</button>
+                  <button class="ctrl-btn compact accent" onclick="strokes=[];redrawCanvas()">清除</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title"><span>詞塊重組造句練習</span></div>
+            <p style="font-size:13px;color:var(--text-muted);">中文提示：<strong style="color:var(--text);">${escapeHtml(c.scramble.zh)}</strong></p>
+            <div class="scramble-zone" id="scOut"></div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;" id="scPool"></div>
+            <div style="display:flex;gap:8px;">
+              <button class="ctrl-btn" onclick="initScramble()">重排</button>
+              <button class="ctrl-btn primary" onclick="checkScramble()">檢查答案</button>
+            </div>
+            <div id="scFb" class="hidden"></div>
+          </div>
+          ${doneBtn('write')}
+        `;
+        initCanvas();
+        initScramble();
+      }
+    }
+
+    function checkQuiz(type, picked, ans) {
+      const c = CURRICULUM[state.currentDay - 1];
+      const exp = type === 'listen' ? c.listenQuiz.explain : c.readQuiz.explain;
+      const box = document.getElementById(`qf-${type}`);
+      box.classList.remove('hidden');
+      box.className = `feedback ${picked === ans ? 'ok' : 'err'}`;
+      box.textContent = picked === ans ? `✓ 答對了！ ${exp}` : `✕ 再試一次！ ${exp}`;
+    }
+
+    function incSpeakCount() {
+      state.speakCounts[state.currentDay] = (state.speakCounts[state.currentDay] || 0) + 1;
+      saveState();
+      const el = document.getElementById('spCnt');
+      if (el) el.textContent = state.speakCounts[state.currentDay];
+      if (state.speakCounts[state.currentDay] >= 3) showToast('太棒了！已完成 3 次跟讀');
+    }
+
+    function startMicCheck(target) {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const box = document.getElementById('micFeedback');
+      box.classList.remove('hidden');
+      if (!SR || !window.isSecureContext) {
+        box.className = 'feedback err';
+        box.textContent = '目前環境不支援麥克風辨識（需 HTTPS 並授權），請直接使用右側「跟讀一次（0/3）」計數器完成練習。';
+        return;
+      }
+      try {
+        const r = new SR(); r.lang = 'ja-JP';
+        box.className = 'feedback ok';
+        box.textContent = '🎙️ 聆聽中，請唸出日文...';
+        r.onresult = (e) => {
+          const heard = e.results[0][0].transcript;
+          box.textContent = `辨識結果：「${heard}」（目標句：${target}）`;
+          incSpeakCount();
+        };
+        r.onerror = () => {
+          box.className = 'feedback err';
+          box.textContent = '未偵測到麥克風權限或語音，請改用右側「跟讀計數器」。';
+        };
+        r.start();
+      } catch (e) {
+        box.className = 'feedback err';
+        box.textContent = '無法啟動語音辨識，請改用右側計數器。';
+      }
+    }
+
+    // =========================================================================
+    // 6. HiDPI Canvas 手寫板（Apple Pencil 防捲動與筆壓微調）
+    // =========================================================================
+    let writeIdx = 0, guideOn = true, pencilOnly = false, penWidth = 6, penColor = '#26466D', strokes = [], curStroke = null;
+    function setWriteIdx(i) { writeIdx = i; strokes = []; renderModule(); }
+
+    function initCanvas() {
+      const cvs = document.getElementById('writingCanvas');
+      if (!cvs) return;
+      const dpr = window.devicePixelRatio || 1;
+      const rect = cvs.parentElement.getBoundingClientRect();
+      cvs.width = rect.width * dpr;
+      cvs.height = rect.height * dpr;
+      const ctx = cvs.getContext('2d');
+      ctx.scale(dpr, dpr);
+
+      const getPos = (e) => {
+        const r = cvs.getBoundingClientRect();
+        return { x: e.clientX - r.left, y: e.clientY - r.top, p: e.pressure && e.pressure > 0 ? e.pressure : 0.5 };
+      };
+
+      cvs.addEventListener('touchstart', (e) => e.preventDefault(), { passive: false });
+      cvs.addEventListener('touchmove', (e) => e.preventDefault(), { passive: false });
+
+      cvs.onpointerdown = (e) => {
+        if (pencilOnly && e.pointerType === 'touch') return;
+        e.preventDefault();
+        try { cvs.setPointerCapture(e.pointerId); } catch (err) {}
+        curStroke = { color: penColor, baseW: penWidth, pts: [getPos(e)] };
+        strokes.push(curStroke);
+        redrawCanvas();
+      };
+      cvs.onpointermove = (e) => {
+        if (!curStroke) return;
+        if (pencilOnly && e.pointerType === 'touch') return;
+        e.preventDefault();
+        curStroke.pts.push(getPos(e));
+        redrawCanvas();
+      };
+      cvs.onpointerup = (e) => { e.preventDefault(); curStroke = null; };
+      cvs.onpointercancel = () => { curStroke = null; };
+      redrawCanvas();
+    }
+
+    function redrawCanvas() {
+      const cvs = document.getElementById('writingCanvas');
+      if (!cvs) return;
+      const ctx = cvs.getContext('2d');
+      const w = cvs.clientWidth, h = cvs.clientHeight;
+      ctx.clearRect(0, 0, w, h);
+
+      ctx.save();
+      ctx.strokeStyle = state.theme === 'dark' ? 'rgba(148,163,184,0.28)' : 'rgba(199,76,60,0.25)';
+      ctx.setLineDash([5, 5]); ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(w/2,0); ctx.lineTo(w/2,h);
+      ctx.moveTo(0,h/2); ctx.lineTo(w,h/2);
+      ctx.moveTo(0,0); ctx.lineTo(w,h);
+      ctx.moveTo(w,0); ctx.lineTo(0,h);
+      ctx.stroke(); ctx.restore();
+
+      if (guideOn) {
+        const ch = CURRICULUM[state.currentDay - 1].write[writeIdx]?.char || 'あ';
+        ctx.save();
+        ctx.fillStyle = state.theme === 'dark' ? 'rgba(255,255,255,0.14)' : 'rgba(38,70,109,0.14)';
+        ctx.font = `bold ${Math.round(w * 0.68)}px "Hiragino Kaku Gothic ProN", sans-serif`;
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(ch, w/2, h/2 + 6);
+        ctx.restore();
+      }
+
+      ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      strokes.forEach(s => {
+        if (s.pts.length < 2) return;
+        ctx.strokeStyle = (state.theme === 'dark' && s.color === '#23272E') ? '#F1F5F9' : s.color;
+        for (let i = 1; i < s.pts.length; i++) {
+          const p0 = s.pts[i - 1], p1 = s.pts[i];
+          ctx.lineWidth = Math.max(2, s.baseW * (0.6 + p1.p * 0.8));
+          ctx.beginPath(); ctx.moveTo(p0.x, p0.y); ctx.lineTo(p1.x, p1.y); ctx.stroke();
+        }
+      });
+      ctx.restore();
+    }
+
+    // =========================================================================
+    // 7. 詞塊重組造句
+    // =========================================================================
+    let scState = { pool: [], picked: [], target: [] };
+    function initScramble() {
+      const sc = CURRICULUM[state.currentDay - 1].scramble;
+      scState = { pool: [...sc.shuffled], picked: [], target: [...sc.target] };
+      renderScramble();
+    }
+    function pickSc(i) { scState.picked.push(scState.pool.splice(i,1)[0]); renderScramble(); }
+    function remSc(i) { scState.pool.push(scState.picked.splice(i,1)[0]); renderScramble(); }
+    function renderScramble() {
+      const out = document.getElementById('scOut');
+      const pool = document.getElementById('scPool');
+      if (!out || !pool) return;
+      out.innerHTML = scState.picked.length ? scState.picked.map((w,i)=>`<button class="chip picked" onclick="remSc(${i})">${escapeHtml(w)}</button>`).join('') : '<span style="font-size:12px;color:var(--text-muted);">點擊下方詞塊排出句子...</span>';
+      pool.innerHTML = scState.pool.map((w,i)=>`<button class="chip" onclick="pickSc(${i})">${escapeHtml(w)}</button>`).join('');
+    }
+    function checkScramble() {
+      const fb = document.getElementById('scFb');
+      fb.classList.remove('hidden');
+      const ok = scState.picked.join('') === scState.target.join('');
+      fb.className = `feedback ${ok ? 'ok' : 'err'}`;
+      fb.textContent = ok ? `✓ 完全正確！ ${scState.target.join('')}` : '順序還差一點，再試試看喔！';
+      if (ok) SpeechEngine.speakOne(scState.target.join(''));
+    }
+
+    // =========================================================================
+    // 8. 口袋本、原生 SVG 統計圖表與 JSON 備份還原
+    // =========================================================================
+    function openModal(id) {
+      document.getElementById(id).classList.remove('hidden');
+      if (id === 'vocabModal') renderVocabModal();
+      if (id === 'backupModal') document.getElementById('lastBackupText').textContent = state.lastBackup || '尚未備份';
+    }
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+    let vFilter = 'all';
+    function setVocabFilter(f) { vFilter = f; renderVocabModal(); }
+    function renderVocabModal() {
+      document.querySelectorAll('.vf-btn').forEach(b => b.classList.toggle('active', b.dataset.f === vFilter));
+      const q = (document.getElementById('vocabSearch').value || '').trim().toLowerCase();
+      const all = [];
+      CURRICULUM.forEach(c => c.vocab.forEach(v => all.push({ ...v, day: c.day, month: c.month })));
+      const list = all.filter(v => {
+        if (vFilter === 'fav' && !state.favorites.includes(v.jp)) return false;
+        if (vFilter === 'm1' && v.month !== 1) return false;
+        if (vFilter === 'm2' && v.month !== 2) return false;
+        if (vFilter === 'm3' && v.month !== 3) return false;
+        if (!q) return true;
+        return v.jp.toLowerCase().includes(q) || v.kana.toLowerCase().includes(q) || v.romaji.toLowerCase().includes(q) || v.zh.toLowerCase().includes(q);
+      });
+      document.getElementById('vocabModalList').innerHTML = list.slice(0, 120).map(v => {
+        const fav = state.favorites.includes(v.jp);
+        return `
+          <div style="padding:10px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <div>
+              <div class="font-jp" style="font-weight:700;">${escapeHtml(v.jp)} <span class="badge" style="font-size:10px;">D${v.day}</span></div>
+              <div class="font-jp" style="font-size:11px;color:var(--indigo);">${escapeHtml(v.kana)}</div>
+              <div style="font-size:12px;color:var(--text-muted);">${escapeHtml(v.zh)}</div>
+            </div>
+            <div style="display:flex;gap:4px;">
+              <button class="ctrl-btn compact" onclick="SpeechEngine.speakOne('${escAttr(v.jp)}')">🔊</button>
+              <button class="ctrl-btn compact" style="color:${fav?'var(--gold)':'var(--text-muted)'};" onclick="toggleFav('${escAttr(v.jp)}')">★</button>
+            </div>
+          </div>
+        `;
+      }).join('') || '<p style="text-align:center;color:var(--text-muted);padding:16px;">找不到符合條件的單字</p>';
+    }
+
+    function openStatsModal() {
+      const doneDays = CURRICULUM.filter(c => isDone(c.day)).length;
+      const pct = Math.round((doneDays / 90) * 100);
+      const streak = calcStreak();
+      const totalMins = CURRICULUM.reduce((s, c) => s + (getDD(c.day).mins || 0), 0);
+
+      const mStats = [1, 2, 3].map(m => {
+        const done = CURRICULUM.filter(c => c.month === m && isDone(c.day)).length;
+        return { m, done, p: Math.round((done / 30) * 100) };
+      });
+      const wkMins = Array.from({ length: 13 }, (_, i) => {
+        const w = i + 1;
+        return CURRICULUM.filter(c => c.week === w).reduce((s, c) => s + (getDD(c.day).mins || 0), 0);
+      });
+      const maxM = Math.max(60, ...wkMins);
+      const bars = wkMins.map((v, i) => {
+        const h = Math.round((v / maxM) * 90);
+        const x = 12 + i * 32;
+        return `<rect x="${x}" y="${100 - h}" width="20" height="${Math.max(4, h)}" rx="4" fill="${v>0?'var(--indigo)':'var(--border)'}"></rect><text x="${x+10}" y="114" font-size="9" text-anchor="middle" fill="var(--text-muted)">W${i+1}</text>`;
+      }).join('');
+
+      document.getElementById('statsBody').innerHTML = `
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px;">
+          <div style="padding:10px;border-radius:10px;background:var(--surface-2);text-align:center;">
+            <div style="font-size:11px;color:var(--text-muted);">總完成天數</div>
+            <div style="font-size:20px;font-weight:700;color:var(--indigo);">${doneDays}/90 (${pct}%)</div>
+          </div>
+          <div style="padding:10px;border-radius:10px;background:var(--surface-2);text-align:center;">
+            <div style="font-size:11px;color:var(--text-muted);">連續天數</div>
+            <div style="font-size:20px;font-weight:700;color:var(--vermilion);">${streak} 天</div>
+          </div>
+          <div style="padding:10px;border-radius:10px;background:var(--surface-2);text-align:center;">
+            <div style="font-size:11px;color:var(--text-muted);">累計時數</div>
+            <div style="font-size:20px;font-weight:700;color:var(--matcha);">${(totalMins/60).toFixed(1)} 小時</div>
+          </div>
+        </div>
+        <div style="margin-bottom:14px;">
+          <strong style="font-size:13px;">三個月完成率</strong>
+          ${mStats.map(x => `
+            <div style="margin-top:6px;">
+              <div style="display:flex;justify-content:space-between;font-size:12px;"><span>第 ${x.m} 個月</span><span>${x.done}/30 (${x.p}%)</span></div>
+              <div class="progress-track"><div class="progress-fill matcha" style="width:${x.p}%"></div></div>
+            </div>
+          `).join('')}
+        </div>
+        <div>
+          <strong style="font-size:13px;">13 週累計學習分鐘 SVG 長條圖</strong>
+          <svg viewBox="0 0 436 122" style="width:100%;height:auto;margin-top:6px;background:var(--surface-2);border-radius:12px;border:1px solid var(--border);">${bars}</svg>
+        </div>
+      `;
+      openModal('statsModal');
+    }
+
+    function exportJsonFile() {
+      state.lastBackup = new Date().toLocaleString('zh-TW');
+      saveState();
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `jp90-backup-${todayStr()}.json`;
+      a.click();
+      document.getElementById('lastBackupText').textContent = state.lastBackup;
+      showToast('已匯出 JSON 備份檔');
+    }
+
+    function copyJsonBackup() {
+      state.lastBackup = new Date().toLocaleString('zh-TW');
+      saveState();
+      const str = JSON.stringify(state);
+      const ta = document.createElement('textarea');
+      ta.value = str; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); showToast('已複製 JSON 備份字串'); } catch (e) { showToast('複製失敗'); }
+      document.body.removeChild(ta);
+      document.getElementById('lastBackupText').textContent = state.lastBackup;
+    }
+
+    function importJsonFile(e) {
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = (ev) => applyImportedJson(ev.target.result);
+      r.readAsText(f);
+    }
+
+    function restoreFromPaste() {
+      const txt = document.getElementById('pasteJsonArea').value.trim();
+      if (!txt) { showToast('請先貼上 JSON 字串'); return; }
+      applyImportedJson(txt);
+    }
+
+    function applyImportedJson(txt) {
+      try {
+        const d = JSON.parse(txt);
+        if (d && d.days) {
+          state = { ...state, ...d };
+          saveState(); applyTheme(); syncControls(); updateHeader(); renderModule();
+          showToast('還原成功！');
+          closeModal('backupModal');
+        } else showToast('JSON 格式不正確');
+      } catch (e) { showToast('無法解析 JSON'); }
+    }
+
+    function confirmReset() { document.getElementById('resetBox').classList.toggle('hidden'); }
+    function doReset() { try { localStorage.removeItem(STORE_KEY); } catch (e) {} location.reload(); }
+
+    function syncControls() {
+      document.getElementById('chkKana').checked = state.prefs.kana;
+      document.getElementById('chkRomaji').checked = state.prefs.romaji;
+      document.getElementById('chkZh').checked = state.prefs.zh;
+      document.getElementById('pauseSelect').value = state.pauseMode || '3';
+      document.getElementById('beepToggle').checked = state.beepEnabled !== false;
+      SpeechEngine.rate = state.rate || 1.0;
+      SpeechEngine.pauseMode = state.pauseMode || '3';
+      SpeechEngine.beepEnabled = state.beepEnabled !== false;
+      document.querySelectorAll('.rate-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.rate) === SpeechEngine.rate));
+    }
+
+    window.addEventListener('resize', () => {
+      if (state.currentTab === 'write') initCanvas();
+    });
+
+    window.onload = function () {
+      loadState();
+      applyTheme();
+      syncControls();
+      SpeechEngine.init();
+      openDay(state.currentDay || 1);
+    };
+  </script>
+</body>
+</html>
